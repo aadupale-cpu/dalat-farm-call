@@ -26,7 +26,7 @@ export default function Apply() {
       document.body.removeChild(textarea);
       if (!copied) throw new Error('Unable to copy email to clipboard');
     }
-    setCopyStatus('Email generated and copied to clipboard! Send to aadupale@up.edu.ph to apply or refer!');
+    setCopyStatus('Email generated and copied to clipboard! Send to ajadupale@gmail.com to apply or refer!');
   };
 
   const g = (id) => document.getElementById(id)?.value.trim() || '';
@@ -41,7 +41,7 @@ export default function Apply() {
     const proof = g('input-proof') || 'Not provided yet';
     const notes = g('input-notes');
     const lines = [
-      'To: aadupale@up.edu.ph',
+      'To: ajadupale@gmail.com',
       `Subject: ${mode === 'apply' ? 'Application' : 'Referral'} — ${role} | 40 Vạn Thành, Đà Lạt`,
       '',
       'Dear 40 Vạn Thành Hiring Team,',
@@ -97,7 +97,7 @@ export default function Apply() {
         <div className="text-center max-w-2xl mx-auto mb-10">
           <p className="text-xs font-semibold uppercase tracking-widest text-terracotta-600 mb-2">Direct Intake</p>
           <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-forest-900 tracking-tight">Submit Your Profile or Refer a Specialist</h2>
-          <p className="mt-2 text-charcoal/75 text-sm sm:text-base">Complete the form to generate a ready-to-send email. It will be copied to your clipboard so you can send it to aadupale@up.edu.ph.</p>
+          <p className="mt-2 text-charcoal/75 text-sm sm:text-base">Complete the form to generate a ready-to-send email. It will be copied to your clipboard so you can send it to ajadupale@gmail.com.</p>
         </div>
 
         <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-10">
