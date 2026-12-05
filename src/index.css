@@ -1,0 +1,42 @@
+/* Tailwind directives processed at build time */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ported inline <style> from the original HTML */
+body {
+  background-color: #F7F5F0;
+  color: #1F2421;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+.glass-nav {
+  background: rgba(247, 245, 240, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+/* Image card styling reused from the old site */
+.image-card {
+  @apply bg-white rounded-xl overflow-hidden border border-stone-200 flex flex-col;
+}
+.image-card figure {
+  margin: 0;
+}
+.image-card .image-wrap {
+  @apply relative aspect-[16/9] bg-stone-100 overflow-hidden;
+}
+.image-card .image-wrap img {
+  @apply w-full h-full object-cover;
+}
+.image-card .badge {
+  @apply absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-forest-950/90 text-stone-50 text-[11px] font-semibold uppercase tracking-wider;
+}
+.image-card figcaption {
+  @apply px-3.5 py-2.5 text-xs text-charcoal/80 font-medium flex items-center justify-between gap-2;
+}
+
+.form-input {
+  @apply w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-stone-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-forest-700;
+}
