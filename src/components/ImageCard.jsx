@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-export default function ImageCard({ src, alt, caption, badge }) {
+export default function ImageCard({ src, alt, caption, badge, imageFit = 'cover' }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function ImageCard({ src, alt, caption, badge }) {
       <figure className="image-card group">
         <button type="button" className="block w-full text-left" onClick={() => setOpen(true)} aria-label={`Enlarge image: ${caption}`}>
           <div className="image-wrap">
-            <img src={src} alt={alt} />
+            <img src={src} alt={alt} style={{ objectFit: imageFit }} />
             <span className="absolute right-2.5 bottom-2.5 w-8 h-8 rounded-full bg-black/55 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/></svg>
             </span>

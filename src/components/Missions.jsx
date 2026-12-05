@@ -1,5 +1,6 @@
 import React from 'react';
 import Track from './Track.jsx';
+import ImageCard from './ImageCard.jsx';
 import {
   TRACK1_HEADING,
   TRACK1_TEXT,
@@ -37,6 +38,8 @@ const TRACK4_CONCEPT = [
   { file: 'flowers-americas.webp', caption: 'The Americas zone' },
 ];
 
+const base = import.meta.env.BASE_URL;
+
 export default function Missions() {
   return (
     <section id="missions" className="py-20 sm:py-24">
@@ -51,6 +54,15 @@ export default function Missions() {
           <p className="mt-3 text-charcoal/75 text-base leading-relaxed">
             Most agritourism parks settle for photo-op gardens with weak farming systems. Our mandate is to lock in repeatable commercial SOPs alongside an ecological visitor experience never before built in Vietnam.
           </p>
+        </div>
+
+        <div className="max-w-5xl mx-auto mb-12">
+          <ImageCard
+            src={base + 'images/FarmMap.webp'}
+            alt="Farm map and site layout for 40 Vạn Thành in Đà Lạt"
+            caption="40 Vạn Thành · Farm map"
+            imageFit="contain"
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
