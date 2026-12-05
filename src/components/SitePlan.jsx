@@ -65,6 +65,7 @@ export default function SitePlan() {
               </button>
             ))}
           </div>
+          <p className="mt-3 text-xs text-charcoal/70">Photo credit: Jeffrey Joseph Manahan</p>
         </div>
 
         <div id="lightbox-modal" className={`fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 ${!lightbox.open ? 'hidden' : ''}`} role="dialog" aria-modal="true" aria-label="Site photo preview">
