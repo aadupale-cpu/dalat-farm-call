@@ -35,7 +35,7 @@ export default function Roadmap({ onOpenOutreach }) {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-3 flex-1">
               <div className="text-xs font-semibold uppercase tracking-widest text-terracotta-600">{current.week} | {current.phase}</div>
-              <ul className="space-y-2 text-sm sm:text-base text-stone-100 list-disc pl-5">{current.actions.map((a) => <li key={a}>{a}</li>)}</ul>
+              <ul className="roadmap-actions space-y-2.5 text-sm sm:text-base text-stone-100">{current.actions.map((a) => <li key={a}>{a}</li>)}</ul>
             </div>
             <div className="md:w-72 shrink-0 rounded-xl bg-forest-950/70 border border-forest-800 p-4">
               <div className="text-xs font-semibold uppercase tracking-wider text-stone-300/70 mb-1">Weekly Output / KPI</div>

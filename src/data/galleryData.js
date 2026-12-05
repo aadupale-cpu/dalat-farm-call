@@ -17,8 +17,8 @@ export const ACTUAL_IMAGE_FILES = [
 ];
 
 export function actualImageCaptions() {
-  return ACTUAL_IMAGE_FILES.map((file) => ({
+  return ACTUAL_IMAGE_FILES.map((file, index) => ({
     file,
-    caption: file.replace(/\.[^/.]+$/, '').replace(/[_-]/g, ' '),
+    caption: `40 Vạn Thành on-site view ${index + 1}`,
   }));
 }

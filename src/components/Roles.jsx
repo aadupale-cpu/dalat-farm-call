@@ -50,8 +50,7 @@ export default function Roles() {
                     <h3 className="font-editorial text-xl font-semibold text-forest-900">{role.title}</h3>
                     <p className="text-sm text-charcoal/75 mt-1">{role.summary}</p>
                   </div>
-                  <span className="shrink-0 w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center text-forest-900 transition-transform">
-                    {isOpen ? 'rotate-180 bg-forest-50' : ''}
+                  <span className={`shrink-0 w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center text-forest-900 transition-all ${isOpen ? 'rotate-180 bg-forest-50 border-forest-100' : ''}`}>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                   </span>
                 </button>
@@ -60,7 +59,7 @@ export default function Roles() {
                     <div className="text-xs font-medium text-forest-700">Primary Footprint: {role.zone}</div>
                     <div>
                       <h4 className="text-xs font-semibold uppercase tracking-wider text-charcoal/60 mb-2">Core Mission Deliverables</h4>
-                      <ul className="space-y-1.5 text-sm text-charcoal/85 list-disc pl-5">{role.deliverables.map((d) => <li key={d}>{d}</li>)}</ul>
+                      <ul className="role-deliverables space-y-2.5 text-sm text-charcoal/85">{role.deliverables.map((d) => <li key={d}>{d}</li>)}</ul>
                     </div>
                     <div className="p-3.5 rounded-xl bg-terracotta-100/60 border border-terracotta-600/20">
                       <div className="text-xs font-semibold uppercase tracking-wider text-terracotta-700 mb-1">Who We Welcome: Dare to Try &amp; Make Logistics Work</div>

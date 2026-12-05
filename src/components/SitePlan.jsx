@@ -55,13 +55,13 @@ export default function SitePlan() {
         <div className="mt-10">
           <div className="flex items-center justify-between gap-4 mb-4">
             <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-forest-900">On-Site Field Photos: 40 Vạn Thành</h3>
-            <span className="text-xs text-charcoal/65">Click any photo to inspect full size</span>
+            <span className="text-xs text-charcoal/65">Click any photo to enlarge</span>
           </div>
           <div id="site-gallery" className="grid grid-cols-2 md:grid-cols-5 gap-3">
             {IMAGES.map((img) => (
               <button key={img.file} type="button" onClick={() => setLightbox({ open: true, src: base + 'images/actual/' + img.file, cap: img.caption })} className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-stone-200 bg-stone-200 text-left">
                 <img src={base + 'images/actual/' + img.file} alt={img.caption} className="w-full h-full object-cover" />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-2 text-[11px] font-medium text-white">{img.caption}</span>
+                <span className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </button>
             ))}
           </div>

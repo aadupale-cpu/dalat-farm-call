@@ -8,6 +8,71 @@ body {
   background-color: #F7F5F0;
   color: #1F2421;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(#c9c0b1 0.55px, transparent 0.55px);
+  background-size: 5px 5px;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+  text-wrap: balance;
+}
+
+.glass-nav {
+  background: rgba(247, 245, 240, 0.88);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+a, button, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a {
+  transition-duration: 180ms;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(184, 93, 59, 0.28);
+  outline-offset: 3px;
+}
+
+.hero-noise {
+  background-image:
+    linear-gradient(90deg, rgba(15, 34, 24, 0.94) 0%, rgba(15, 34, 24, 0.82) 44%, rgba(15, 34, 24, 0.18) 100%),
+    radial-gradient(circle at 72% 20%, transparent 0, rgba(15,34,24,0.08) 35%, rgba(15,34,24,0.38) 100%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.project-card {
+  box-shadow: 0 24px 60px rgba(9, 26, 16, 0.28);
+  backdrop-filter: blur(12px);
 }
 .font-editorial {
   font-family: 'Playfair Display', Georgia, serif;
@@ -19,7 +84,14 @@ body {
 
 /* Image card styling reused from the old site */
 .image-card {
-  @apply bg-white rounded-xl overflow-hidden border border-stone-200 flex flex-col;
+  @apply bg-white rounded-xl overflow-hidden border border-stone-200/90 flex flex-col;
+  box-shadow: 0 4px 18px rgba(31, 36, 33, 0.04);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.image-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(46, 96, 71, 0.35);
+  box-shadow: 0 14px 30px rgba(31, 36, 33, 0.10);
 }
 .image-card figure {
   margin: 0;
@@ -29,7 +101,9 @@ body {
 }
 .image-card .image-wrap img {
   @apply w-full h-full object-cover;
+  transition: transform 500ms cubic-bezier(.2,.7,.2,1);
 }
+.image-card:hover .image-wrap img { transform: scale(1.025); }
 .image-card .badge {
   @apply absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-forest-950/90 text-stone-50 text-[11px] font-semibold uppercase tracking-wider;
 }
@@ -39,4 +113,85 @@ body {
 
 .form-input {
   @apply w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-stone-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-forest-700;
+}
+
+.role-deliverables li,
+.roadmap-actions li {
+  position: relative;
+  list-style: none;
+  padding: 0.7rem 0.8rem 0.7rem 2.25rem;
+  border: 1px solid rgba(223, 217, 206, 0.72);
+  border-radius: 0.75rem;
+  background: rgba(247, 245, 240, 0.62);
+}
+
+.role-deliverables li::before,
+.roadmap-actions li::before {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  top: 1.05rem;
+  width: 7px;
+  height: 7px;
+  border: 2px solid #b85d3b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.10);
+}
+
+.roadmap-actions li {
+  border-color: rgba(255,255,255,.08);
+  background: rgba(15,34,24,.32);
+  padding-right: 1rem;
+}
+
+.track-copy {
+  max-width: 65ch;
+  color: rgba(31, 36, 33, 0.82);
+  font-size: 0.9375rem;
+  line-height: 1.72;
+}
+
+.track-paragraph {
+  margin-top: 0.5rem;
+  text-wrap: pretty;
+}
+
+.track-section-heading {
+  margin-top: 1.25rem;
+  margin-bottom: 0.65rem;
+  color: #2e6047;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.track-bullet-grid {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.45rem 0 0.75rem;
+}
+
+.track-bullet {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.4rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(223, 217, 206, 0.75);
+  border-radius: 0.65rem;
+  background: rgba(247, 245, 240, 0.72);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.track-bullet-mark {
+  width: 7px;
+  height: 7px;
+  margin-top: 0.48rem;
+  justify-self: center;
+  border: 2px solid #b85d3b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.09);
 }

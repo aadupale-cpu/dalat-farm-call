@@ -4,8 +4,8 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 glass-nav border-b border-stone-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 glass-nav border-b border-stone-200/80">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
         <a href="#top" className="flex items-center gap-2.5 shrink-0">
           <span className="w-8 h-8 rounded-full bg-forest-900 text-stone-50 flex items-center justify-center font-editorial font-semibold text-sm">
             40
@@ -38,7 +38,7 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <a
             href="#apply"
-            className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-forest-900 text-stone-50 text-sm font-medium hover:bg-forest-800 transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-forest-900 text-stone-50 text-sm font-semibold hover:bg-forest-800 shadow-sm whitespace-nowrap"
           >
             Submit Profile
           </a>

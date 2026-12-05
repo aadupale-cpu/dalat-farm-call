@@ -39,7 +39,7 @@ const TRACK4_CONCEPT = [
 
 export default function Missions() {
   return (
-    <section id="missions" className="py-16 sm:py-20">
+    <section id="missions" className="py-20 sm:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
           <p className="text-xs font-semibold uppercase tracking-widest text-terracotta-600 mb-2">
@@ -74,14 +74,13 @@ export default function Missions() {
               heading={TRACK2_HEADING}
               text={TRACK2_OLD_TEXT}
               conceptSubHeading="Concept: Butterfly Conservatory and Tea Garden, Cam Ly, Đà Lạt"
-              conceptText={TRACK2_CONCEPT_TEXT}
               conceptImages={TRACK2_CONCEPT}
               actualImages={[]}
             />
           </article>
 
           {/* Track 3 */}
-          <article className="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <article className="md:col-span-2 bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition-shadow flex flex-col">
             <Track
               id="track-3"
               kicker="Track 03 | Zone 6 to F&B Loop"
@@ -93,14 +92,12 @@ export default function Missions() {
           </article>
 
           {/* Track 4 */}
-          <article className="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <article className="md:col-span-2 bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition-shadow flex flex-col">
             <Track
               id="track-4"
               kicker="Track 04 | Zones 5, 10 & 12"
               heading={TRACK4_HEADING}
-              text={TRACK4_OLD_TEXT}
-              conceptSubHeading="Concept: Flowers Around the World Garden"
-              conceptText={TRACK4_CONCEPT_TEXT}
+              text={TRACK4_CONCEPT_TEXT}
               conceptImages={TRACK4_CONCEPT}
               actualImages={[]}
             />
