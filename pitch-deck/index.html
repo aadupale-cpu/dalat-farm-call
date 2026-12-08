@@ -21,7 +21,6 @@
       --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.24), inset 0 -2px 6px rgba(255, 255, 255, 0.05), inset 1.5px 0 4px rgba(255, 255, 255, 0.10);
       --lx: 50%;
       --ly: 25%;
-      --scroll-y: 0;
       --font-display: 'Century Gothic', Verdana, sans-serif;
       --font-body: Verdana, 'Century Gothic', sans-serif;
     }
@@ -136,14 +135,19 @@
 
     /* Full-bleed Real Site Photo Backdrop with seamless fade to default bg */
     .slide-bg {
-      position: absolute;
+      position: sticky;
       top: 0;
+      width: 100%;
       left: 0;
       right: 0;
       height: 100vh;
+      height: 100dvh;
+      margin-bottom: -100vh;
+      margin-bottom: -100dvh;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
+      background: var(--bg-deep);
     }
 
     .slide-bg img {
@@ -151,7 +155,7 @@
       height: 100%;
       object-fit: cover;
       filter: saturate(1.08) contrast(1.04);
-      transform: translate3d(0, calc(var(--scroll-y, 0) * 0.24px), 0) scale(1.04);
+      transform: scale(1.08);
       mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 52%, rgba(0, 0, 0, 0.42) 80%, rgba(0, 0, 0, 0) 100%);
       -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 52%, rgba(0, 0, 0, 0.42) 80%, rgba(0, 0, 0, 0) 100%);
     }
@@ -2111,7 +2115,6 @@
         current = clamped;
         slides[current].classList.add('active');
         slides[current].scrollTop = 0;
-        targetScrollY = 0;
         scheduleLiquidUpdate();
 
         counter.textContent = pad(current + 1) + ' / ' + pad(total);
@@ -2270,8 +2273,6 @@
 
       // Animate liquid effects only while their values are changing.
       const rootStyle = document.documentElement.style;
-      let targetScrollY = 0;
-      let currentScrollY = 0;
       let targetLx = 50;
       let currentLx = 50;
       let targetLy = 25;
@@ -2281,15 +2282,6 @@
       function scheduleLiquidUpdate() {
         if (!liquidFrame) liquidFrame = requestAnimationFrame(tickLiquid);
       }
-
-      slides.forEach((slide) => {
-        slide.addEventListener('scroll', () => {
-          if (!slide.classList.contains('active')) return;
-          const st = slide.scrollTop;
-          targetScrollY = st;
-          scheduleLiquidUpdate();
-        }, { passive: true });
-      });
 
       window.addEventListener('pointermove', (e) => {
         if (window.innerWidth > 0 && window.innerHeight > 0) {
@@ -2309,16 +2301,13 @@
 
       function tickLiquid() {
         liquidFrame = 0;
-        currentScrollY += (targetScrollY - currentScrollY) * 0.16;
         currentLx += (targetLx - currentLx) * 0.09;
         currentLy += (targetLy - currentLy) * 0.09;
 
-        rootStyle.setProperty('--scroll-y', currentScrollY.toFixed(2));
         rootStyle.setProperty('--lx', currentLx.toFixed(1) + '%');
         rootStyle.setProperty('--ly', currentLy.toFixed(1) + '%');
 
         if (
-          Math.abs(targetScrollY - currentScrollY) > 0.02 ||
           Math.abs(targetLx - currentLx) > 0.05 ||
           Math.abs(targetLy - currentLy) > 0.05
         ) {
