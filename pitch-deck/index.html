@@ -923,6 +923,74 @@
       line-height: 1.35;
     }
 
+    /* Interactive farm planning slide */
+    .planner-slide .slide-inner { max-width: 1360px; gap: 10px; }
+    .planner-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .planner-heading .lead { max-width: 78ch; font-size: 0.91rem; }
+    .planner-save { color: var(--emerald); font-size: 0.72rem; white-space: nowrap; }
+    .planner-save.error { color: #ffb8a7; }
+    .planner-tabs, .planner-phases, .planner-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .planner-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .planner-btn {
+      -webkit-appearance: none;
+         -moz-appearance: none;
+              appearance: none; border: 1px solid rgba(255,255,255,.2); color: var(--text-muted);
+      background: rgba(255,255,255,.055); border-radius: 10px; padding: 8px 11px;
+      font: 600 .7rem var(--font-body); cursor: pointer; transition: .18s ease;
+    }
+    .planner-btn:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.42); }
+    .planner-btn.active { color: #07140e; background: linear-gradient(135deg,#d9fff0,#8cd8b5); border-color: rgba(255,255,255,.72); box-shadow: 0 5px 18px rgba(89,192,145,.2), inset 0 1px 2px #fff; }
+    .planner-btn.subtle { padding: 7px 9px; font-size: .66rem; }
+    .planner-layout { display: grid; grid-template-columns: minmax(0,1fr) 238px; gap: 11px; align-items: stretch; }
+    .planner-board, .planner-aside, .planner-panel { border: 1px solid rgba(255,255,255,.2); border-radius: 16px; background: var(--glass-bg); box-shadow: var(--glass-shadow); backdrop-filter: blur(10px) saturate(155%); -webkit-backdrop-filter: blur(10px) saturate(155%); }
+    .planner-board { min-width: 0; overflow: hidden; padding: 10px; }
+    .planner-board-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding: 0 2px 8px; }
+    .planner-board-head strong { font-size: .77rem; color: #fff; }
+    .planner-board-head span { font-size: .65rem; color: var(--text-subtle); }
+    .planner-canvas { display:block; width:100%; height:auto; aspect-ratio:1000/510; border-radius: 12px; background: radial-gradient(ellipse at 18% 18%,rgba(145,188,149,.23),transparent 36%),radial-gradient(ellipse at 82% 82%,rgba(68,139,112,.18),transparent 38%),#101c18; touch-action:none; -webkit-user-select:none; -moz-user-select:none; user-select:none; }
+    .planner-canvas.draw-mode { cursor:crosshair; }
+    .planner-asset { cursor:grab; touch-action:none; }
+    .planner-asset:active { cursor:grabbing; }
+    .planner-asset text { pointer-events:none; font-family:var(--font-body); font-size:12px; font-weight:700; fill:#f5fff9; paint-order:stroke; stroke:rgba(7,18,14,.62); stroke-width:3px; stroke-linejoin:round; }
+    .planner-asset .asset-shadow { fill:rgba(0,0,0,.24); }
+    .planner-asset.selected .select-ring { opacity:1; }
+    .planner-asset .select-ring { opacity:0; fill:rgba(135,226,183,.12); stroke:#a8e6c9; stroke-width:2; stroke-dasharray:6 5; }
+    .planner-aside { padding: 11px; display:flex; flex-direction:column; gap:10px; }
+    .planner-aside-title { font-size:.65rem; text-transform:uppercase; letter-spacing:.14em; color:var(--emerald); font-weight:700; }
+    .planner-aside-copy { color:var(--text-subtle); font-size:.64rem; line-height:1.45; margin-top:-6px; }
+    .planner-palette { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .planner-palette .planner-btn { min-height:44px; text-align:left; display:flex; align-items:center; gap:7px; padding:6px 7px; line-height:1.2; }
+    .planner-palette .planner-btn span { font-size:1rem; }
+    .planner-aside .planner-task-list { display:flex; flex-direction:column; gap:5px; max-height:105px; overflow:auto; }
+    .planner-task { display:flex; align-items:flex-start; gap:6px; color:var(--text-muted); font-size:.64rem; line-height:1.35; padding:6px 7px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); border-radius:8px; }
+    .planner-task input { accent-color:#91dfb9; margin:1px 0 0; flex:0 0 auto; }
+    .planner-task.done span { text-decoration:line-through; opacity:.5; }
+    .planner-aside-actions { display:flex; gap:6px; }
+    .planner-aside-actions .planner-btn { flex:1; }
+    .planner-screen[hidden] { display:none !important; }
+    .planner-concepts { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+    .planner-concept { overflow:hidden; padding:0; text-align:left; border:1px solid rgba(255,255,255,.19); border-radius:12px; background:var(--glass-bg-soft); color:#fff; cursor:pointer; box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px 2px rgba(255,255,255,.22); }
+    .planner-concept.active { border-color:#a8e6c9; box-shadow:0 0 0 1px rgba(168,230,201,.45),0 12px 28px rgba(0,0,0,.25); }
+    .planner-concept img { display:block; width:100%; height:86px; -o-object-fit:cover; object-fit:cover; }
+    .planner-concept div { padding:8px; }
+    .planner-concept strong { display:block; font-size:.73rem; }
+    .planner-concept small { display:block; margin-top:4px; color:var(--text-subtle); font-size:.62rem; line-height:1.4; }
+    .planner-timeline { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .planner-phase-card { cursor:pointer; text-align:left; min-height:120px; }
+    .planner-phase-card.active { border-color:rgba(168,230,201,.72); background:linear-gradient(145deg,rgba(168,230,201,.13),rgba(255,255,255,.04)); }
+    .planner-phase-card strong { display:block; color:#fff; font-size:.75rem; margin:7px 0 4px; }
+    .planner-phase-card small { color:var(--text-subtle); font-size:.64rem; }
+    .planner-progress { height:4px; margin-top:12px; overflow:hidden; border-radius:9px; background:rgba(255,255,255,.12); }
+    .planner-progress span { display:block; height:100%; background:linear-gradient(90deg,#74c99f,#c4ffe1); }
+    .planner-schedule { margin-top:9px; padding:12px; }
+    .planner-schedule-head { display:flex; justify-content:space-between; align-items:end; gap:8px; flex-wrap:wrap; }
+    .planner-schedule-head strong { color:#fff; font-size:.8rem; }
+    .planner-schedule-head small { display:block; color:var(--text-subtle); margin-top:3px; font-size:.64rem; }
+    .planner-add-task { display:flex; gap:6px; }
+    .planner-add-task input { min-width:180px; border:1px solid rgba(255,255,255,.22); background:rgba(0,0,0,.18); border-radius:8px; color:#fff; padding:8px 9px; font: .68rem var(--font-body); }
+    .planner-schedule-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:9px; }
+    .planner-schedule-list .planner-task { font-size:.68rem; }
+
     /* Responsive */
     @media (max-width: 980px) {
       .slide {
@@ -953,6 +1021,20 @@
       .dock-label {
         display: none;
       }
+      .planner-layout { grid-template-columns:1fr; }
+      .planner-aside { display:grid; grid-template-columns:1fr 1fr; align-items:start; }
+      .planner-aside-title, .planner-aside-copy { grid-column:1/-1; }
+      .planner-aside .planner-task-list { max-height:120px; }
+      .planner-concepts { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width: 600px) {
+      .planner-concepts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .planner-timeline { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .planner-aside { grid-template-columns:1fr; }
+      .planner-schedule-list { grid-template-columns:1fr; }
+      .planner-add-task { width:100%; }
+      .planner-add-task input { min-width:0; flex:1; }
+      .planner-canvas { aspect-ratio:4/3; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2007,6 +2089,118 @@
 
   </main>
 
+  <!-- SLIDE 13: INTERACTIVE FARM PLANNING LAB -->
+  <section class="slide planner-slide" data-slide="13" data-title="Interactive Farm Planning Lab" data-sub="Explore Concepts · Arrange Farm Features · Plan Phases">
+    <div class="slide-inner">
+      <div class="slide-top">
+        <div class="eyebrow"><span class="dot emerald"></span> Living Botanical Masterplan</div>
+        <div class="slide-tag">13 / 13 · Interactive Planning Lab</div>
+      </div>
+      <div class="planner-heading">
+        <div>
+          <h2>Bring the <em class="em-emerald">farm vision</em> to life.</h2>
+          <p class="lead">Explore worldwide flower biomes, the butterfly conservatory, growing systems, and guest spaces. Arrange features, sketch routes, and phase the build-out.</p>
+        </div>
+        <div class="planner-save" id="plannerSaveStatus" aria-live="polite">Plan saved on this device</div>
+      </div>
+
+      <div class="planner-bar">
+        <div class="planner-tabs" role="tablist" aria-label="Planning views">
+          <button type="button" class="planner-btn active" data-planner-view="layout" aria-selected="true">Farm layout</button>
+          <button type="button" class="planner-btn" data-planner-view="timeline" aria-selected="false">Phases &amp; schedule</button>
+          <button type="button" class="planner-btn" data-planner-view="concepts" aria-selected="false">Concepts &amp; features</button>
+        </div>
+        <div class="planner-phases" id="plannerPhaseTabs" aria-label="Select build phase"></div>
+      </div>
+
+      <div id="plannerView-layout" class="planner-screen">
+        <div class="planner-layout">
+          <div class="planner-board">
+            <div class="planner-board-head">
+              <div><strong id="plannerActivePhaseName">World biomes &amp; conservatory</strong> <span id="plannerActivePhaseDate"></span></div>
+              <div class="planner-tools">
+                <button type="button" class="planner-btn subtle active" data-planner-tool="select">↖ Move</button>
+                <button type="button" class="planner-btn subtle" data-planner-tool="draw">✎ Draw</button>
+                <button type="button" class="planner-btn subtle" id="plannerUndo">Undo</button>
+              </div>
+            </div>
+            <svg id="plannerCanvas" class="planner-canvas" viewBox="0 0 1000 510" role="img" aria-label="Interactive isometric farm layout. Drag glass structures or draw a route.">
+              <defs>
+                <linearGradient id="plannerGround" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#294538" /><stop offset=".55" stop-color="#203b31" /><stop offset="1" stop-color="#182e28" /></linearGradient>
+                <linearGradient id="plannerGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".85" /><stop offset=".42" stop-color="#a8e6c9" stop-opacity=".48" /><stop offset="1" stop-color="#fff" stop-opacity=".15" /></linearGradient>
+                <linearGradient id="plannerGlassWarm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".88" /><stop offset=".5" stop-color="#e69674" stop-opacity=".55" /><stop offset="1" stop-color="#fff" stop-opacity=".2" /></linearGradient>
+                <linearGradient id="plannerWater" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".8" /><stop offset=".5" stop-color="#62cbd3" stop-opacity=".62" /><stop offset="1" stop-color="#287d8b" stop-opacity=".55" /></linearGradient>
+                <radialGradient id="plannerLeaf" cx=".28" cy=".2" r=".85"><stop stop-color="#fff" stop-opacity=".86" /><stop offset=".35" stop-color="#b2e49c" stop-opacity=".88" /><stop offset="1" stop-color="#5a9c6e" stop-opacity=".72" /></radialGradient>
+                <filter id="plannerShadow" x="-35%" y="-35%" width="170%" height="190%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#020906" flood-opacity=".5" /></filter>
+                <pattern id="plannerDots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9ffea" fill-opacity=".12" /></pattern>
+              </defs>
+              <rect width="1000" height="510" rx="14" fill="url(#plannerGround)" />
+              <rect width="1000" height="510" rx="14" fill="url(#plannerDots)" />
+              <path d="M22 105Q185 40 315 100T585 93Q760 52 980 125M28 433Q190 365 335 427T630 419Q820 371 978 445" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="20" stroke-linecap="round" />
+              <path d="M22 105Q185 40 315 100T585 93Q760 52 980 125M28 433Q190 365 335 427T630 419Q820 371 978 445" fill="none" stroke="#d4eadb" stroke-opacity=".48" stroke-width="1.5" stroke-dasharray="5 8" />
+              <text x="40" y="58" fill="#c6ecd5" fill-opacity=".75" font-size="12" font-family="Verdana" letter-spacing="2">40 VẠN THÀNH · ĐÀ LẠT</text>
+              <g id="plannerStrokes"></g>
+              <g id="plannerItems"></g>
+              <g transform="translate(950 48)" opacity=".8"><text text-anchor="middle" fill="#d7f5e4" font-size="14" font-family="Verdana">N</text><path d="m0 8-6 14h12Z" fill="#d7f5e4" /></g>
+            </svg>
+          </div>
+          <aside class="planner-aside">
+            <div class="planner-aside-title">Place a farm feature</div>
+            <p class="planner-aside-copy">Tap to add to the selected phase. Drag glass structures to arrange the layout.</p>
+            <div class="planner-palette" id="plannerPalette"></div>
+            <div class="planner-aside-title">Phase tasks</div>
+            <div class="planner-task-list" id="plannerQuickTasks"></div>
+            <div class="planner-aside-actions">
+              <button type="button" class="planner-btn subtle" id="plannerDelete">Remove selected</button>
+              <button type="button" class="planner-btn subtle" data-planner-view="timeline">Edit schedule</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="plannerView-timeline" class="planner-screen" hidden>
+        <div class="planner-timeline" id="plannerTimeline"></div>
+        <div class="planner-panel planner-schedule">
+          <div class="planner-schedule-head">
+            <div><strong id="plannerScheduleName">Phase tasks</strong><small id="plannerScheduleDate"></small></div>
+            <form class="planner-add-task" id="plannerTaskForm">
+              <input id="plannerTaskInput" type="text" maxlength="100" placeholder="Add a task…" aria-label="Add task to selected phase" />
+              <button class="planner-btn active" type="submit">Add task</button>
+            </form>
+          </div>
+          <div class="planner-schedule-list" id="plannerScheduleTasks"></div>
+        </div>
+      </div>
+
+      <div id="plannerView-concepts" class="planner-screen" hidden>
+        <p class="lead" style="font-size:.82rem;margin-bottom:9px;">Choose a direction, then arrange the real attractions and farm structures on the layout canvas.</p>
+        <div class="planner-concepts">
+          <button type="button" class="planner-concept" data-planner-concept="europe">
+            <img src="/dalat-farm-call/assets/flowers-europe-DXMOB7YP.webp" alt="Europe tulip and rose biome" loading="lazy" /><div><strong>Europe · Tulip &amp; rose parterre</strong><small>Seasonal bulbs, formal beds, and glasshouse planting.</small></div>
+          </button>
+          <button type="button" class="planner-concept" data-planner-concept="japan">
+            <img src="/dalat-farm-call/assets/flowers-japan-D6sMDJKS.webp" alt="Japan sakura and hydrangea biome" loading="lazy" /><div><strong>Japan · Sakura garden</strong><small>Cherry blossom path, hydrangea, azalea, and stone water features.</small></div>
+          </button>
+          <button type="button" class="planner-concept" data-planner-concept="mediterranean">
+            <img src="/dalat-farm-call/assets/flowers-mediterranean-DASNzGst.webp" alt="Mediterranean lavender garden" loading="lazy" /><div><strong>Mediterranean · Lavender</strong><small>Lavender fields, herb borders, and terracotta garden walls.</small></div>
+          </button>
+          <button type="button" class="planner-concept" data-planner-concept="asia">
+            <img src="/dalat-farm-call/assets/flowers-southeast-asia-CsG9UIjo.webp" alt="Southeast Asian orchids and lotus pond" loading="lazy" /><div><strong>Southeast Asia · Orchid pond</strong><small>Orchids, lotus water garden, and tropical flowering shrubs.</small></div>
+          </button>
+          <button type="button" class="planner-concept" data-planner-concept="americas">
+            <img src="/dalat-farm-call/assets/flowers-americas-CNCj2GfX.webp" alt="American dahlia and sunflower meadow" loading="lazy" /><div><strong>Americas · Pollinator meadow</strong><small>Dahlias, sunflowers, and marigolds in seasonal meadow beds.</small></div>
+          </button>
+        </div>
+        <div class="grid-3" style="margin-top:9px;">
+          <div class="glass-soft"><div class="card-kicker emerald">Zone 5 · Butterfly conservatory</div><div class="card-title-sm">2,000-pax heated flight house</div><p style="font-size:.68rem;color:var(--text-muted);line-height:1.4;">Indoor flower garden, tea garden, and protected pollinator habitat.</p></div>
+          <div class="glass-soft"><div class="card-kicker terra">Zones 6–7 · Farm systems</div><div class="card-title-sm">Growing, packing &amp; cold-chain</div><p style="font-size:.68rem;color:var(--text-muted);line-height:1.4;">Strawberry greenhouses, aquaponics, microgreens, and produce handling.</p></div>
+          <div class="glass-soft"><div class="card-kicker">Zones 10, 12–16 · Guest spaces</div><div class="card-title-sm">Biomes, homestays &amp; F&amp;B</div><p style="font-size:.68rem;color:var(--text-muted);line-height:1.4;">World gardens, guest paths, seven-house homestay, restaurant, café, and retail.</p></div>
+        </div>
+        <button type="button" class="planner-btn active" data-planner-view="layout" style="margin-top:9px;">Arrange features on the layout →</button>
+      </div>
+    </div>
+  </section>
+
   <!-- Floating Frosted Glass Navigation Dock -->
   <nav class="dock" aria-label="Presentation Controls">
     <button type="button" class="dock-btn icon-only" id="btnPrev" title="Previous Slide (Left Arrow)" aria-label="Previous Slide">
@@ -2044,7 +2238,7 @@
     <div class="overview-header">
       <div>
         <div class="card-kicker emerald" style="margin-bottom: 2px;">40 Vạn Thành · Pitch Deck</div>
-        <h2 style="font-size: 1.595rem;">All 12 Slides</h2>
+        <h2 style="font-size: 1.595rem;">All Slides</h2>
       </div>
       <button type="button" class="dock-btn" id="btnCloseOverview">Close (Esc)</button>
     </div>
@@ -2208,6 +2402,7 @@
           }
           return;
         }
+        if (e.target.closest && e.target.closest('.planner-slide input, .planner-slide button')) return;
         if (lightboxModal.classList.contains('open') || overviewModal.classList.contains('open')) return;
 
         if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
@@ -2243,6 +2438,7 @@
 
       document.addEventListener('touchend', (e) => {
         if (lightboxModal.classList.contains('open') || overviewModal.classList.contains('open')) return;
+        if (e.target.closest && e.target.closest('.planner-canvas')) return;
         if (!e.changedTouches || !e.changedTouches.length) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
@@ -2319,6 +2515,303 @@
       } else {
         goTo(0);
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'dalat-pitch-farm-planner-v1';
+      const PHASES = [
+        { id: 'phase-1', name: 'Site preparation', date: 'Weeks 1–4', short: 'Site & access' },
+        { id: 'phase-2', name: 'Farm infrastructure', date: 'Weeks 5–10', short: 'Growing systems' },
+        { id: 'phase-3', name: 'Biomes & conservatory', date: 'Weeks 11–18', short: 'World attractions' },
+        { id: 'phase-4', name: 'Guest experience', date: 'Weeks 19–24', short: 'Guest opening' },
+      ];
+      const ASSETS = [
+        { type: 'flower-europe', name: 'Europe biome', icon: '🌷' },
+        { type: 'flower-japan', name: 'Japan garden', icon: '🌸' },
+        { type: 'flower-mediterranean', name: 'Mediterranean', icon: '💜' },
+        { type: 'flower-asia', name: 'Asia orchid pond', icon: '🪷' },
+        { type: 'flower-americas', name: 'Americas meadow', icon: '🌻' },
+        { type: 'conservatory', name: 'Butterfly conservatory', icon: '🦋' },
+        { type: 'greenhouse', name: 'Strawberry greenhouse', icon: '🍓' },
+        { type: 'beds', name: 'Crop & herb beds', icon: '🌱' },
+        { type: 'pond', name: 'Water feature', icon: '💧' },
+        { type: 'packhouse', name: 'Packing & cold-chain', icon: '📦' },
+        { type: 'restaurant', name: 'Restaurant & café', icon: '☕' },
+        { type: 'homestay', name: 'Homestay cottages', icon: '🏡' },
+        { type: 'path', name: 'Guest pathway', icon: '〰️' },
+      ];
+      const STARTER_ITEMS = [
+        { id: 'biome-europe', type: 'flower-europe', x: 150, y: 145, phase: 'phase-3' },
+        { id: 'biome-japan', type: 'flower-japan', x: 350, y: 225, phase: 'phase-3' },
+        { id: 'biome-med', type: 'flower-mediterranean', x: 710, y: 145, phase: 'phase-3' },
+        { id: 'biome-asia', type: 'flower-asia', x: 845, y: 260, phase: 'phase-3' },
+        { id: 'biome-americas', type: 'flower-americas', x: 665, y: 390, phase: 'phase-3' },
+        { id: 'conservatory-1', type: 'conservatory', x: 455, y: 365, phase: 'phase-3' },
+        { id: 'pond-1', type: 'pond', x: 165, y: 370, phase: 'phase-3' },
+        { id: 'greenhouse-1', type: 'greenhouse', x: 320, y: 185, phase: 'phase-2' },
+        { id: 'beds-1', type: 'beds', x: 520, y: 350, phase: 'phase-2' },
+        { id: 'packhouse-1', type: 'packhouse', x: 760, y: 370, phase: 'phase-2' },
+        { id: 'restaurant-1', type: 'restaurant', x: 800, y: 180, phase: 'phase-4' },
+        { id: 'homestay-1', type: 'homestay', x: 240, y: 380, phase: 'phase-4' },
+        { id: 'path-1', type: 'path', x: 490, y: 110, phase: 'phase-1' },
+      ];
+      const STARTER_TASKS = [
+        { id: 'task-1', title: 'Confirm site boundaries and visitor access', phase: 'phase-1', done: false },
+        { id: 'task-2', title: 'Survey slopes, drainage, and water supply', phase: 'phase-1', done: false },
+        { id: 'task-3', title: 'Install strawberry greenhouse and irrigation', phase: 'phase-2', done: false },
+        { id: 'task-4', title: 'Set up packing hub and cold-chain', phase: 'phase-2', done: false },
+        { id: 'task-5', title: 'Build five regional flower biomes', phase: 'phase-3', done: false },
+        { id: 'task-6', title: 'Engineer heated butterfly conservatory', phase: 'phase-3', done: false },
+        { id: 'task-7', title: 'Complete guest paths, café, and cottages', phase: 'phase-4', done: false },
+      ];
+      const phaseIds = PHASES.map((phase) => phase.id);
+      const assetTypes = ASSETS.map((asset) => asset.type);
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      })[char]);
+      let saved = null;
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.items) && Array.isArray(parsed.strokes) && Array.isArray(parsed.tasks)) saved = parsed;
+        }
+      } catch (error) {
+        console.error('Unable to load the pitch-deck farm plan.', error);
+      }
+
+      const state = {
+        items: (saved?.items || STARTER_ITEMS).filter((item) => item && assetTypes.includes(item.type) && phaseIds.includes(item.phase) && Number.isFinite(item.x) && Number.isFinite(item.y)).map((item) => ({
+          id: /^[\w-]{1,60}$/.test(item.id) ? item.id : `asset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          type: item.type, x: Math.max(55, Math.min(945, item.x)), y: Math.max(70, Math.min(460, item.y)), phase: item.phase,
+        })),
+        strokes: (saved?.strokes || []).filter((stroke) => stroke && phaseIds.includes(stroke.phase) && typeof stroke.points === 'string' && stroke.points.length < 50000),
+        tasks: (saved?.tasks || STARTER_TASKS).filter((task) => task && phaseIds.includes(task.phase) && typeof task.title === 'string').map((task) => ({
+          id: /^[\w-]{1,60}$/.test(task.id) ? task.id : `task-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          title: task.title.slice(0, 100), phase: task.phase, done: task.done === true,
+        })),
+        phase: phaseIds.includes(saved?.phase) ? saved.phase : 'phase-3',
+        concept: ASSETS.some((asset) => asset.type === saved?.concept) ? saved.concept : 'flower-europe',
+      };
+      let selectedId = null;
+      let tool = 'select';
+      let interaction = null;
+      let saveTimer = 0;
+      const canvas = document.getElementById('plannerCanvas');
+      const itemsLayer = document.getElementById('plannerItems');
+      const strokesLayer = document.getElementById('plannerStrokes');
+      const phaseTabs = document.getElementById('plannerPhaseTabs');
+      const palette = document.getElementById('plannerPalette');
+      const status = document.getElementById('plannerSaveStatus');
+      if (!canvas || !itemsLayer || !strokesLayer || !phaseTabs || !palette || !status) return;
+
+      function currentPhase() {
+        return PHASES.find((phase) => phase.id === state.phase) || PHASES[0];
+      }
+      function itemLabel(item) {
+        return ASSETS.find((asset) => asset.type === item.type)?.name || 'Farm feature';
+      }
+      function scheduleSave() {
+        status.textContent = 'Saving plan…';
+        status.classList.remove('error');
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(() => {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            status.textContent = 'Plan saved on this device';
+          } catch (error) {
+            console.error('Unable to save the pitch-deck farm plan.', error);
+            status.textContent = 'Save unavailable';
+            status.classList.add('error');
+          }
+        }, 300);
+      }
+      function phaseTaskElement(task) {
+        const label = document.createElement('label');
+        label.className = `planner-task${task.done ? ' done' : ''}`;
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = task.done;
+        checkbox.addEventListener('change', () => {
+          task.done = checkbox.checked;
+          render();
+        });
+        const text = document.createElement('span');
+        text.textContent = task.title;
+        label.append(checkbox, text);
+        return label;
+      }
+      function assetArt(type, label) {
+        if (type.startsWith('flower-')) {
+          const petalColors = type.includes('japan') ? ['#ffd5e5', '#f8a9c5'] : type.includes('asia') ? ['#e7c7ff', '#d2a7f1'] : type.includes('mediterranean') ? ['#d3bdff', '#b6a0f4'] : type.includes('americas') ? ['#ffd365', '#ff9d59'] : ['#f4b7cf', '#f2d28d'];
+          return `<path d="m-54-4 54-27 54 27v25L0 51-54 21Z" fill="url(#plannerGlass)" stroke="#effff6" stroke-opacity=".85" stroke-width="1.5"/><path d="m-54-4 54 30 54-30M0 26v25" fill="none" stroke="#fff" stroke-opacity=".55"/><g fill="url(#plannerLeaf)" stroke="#effff6" stroke-opacity=".58"><circle cx="-24" cy="3" r="13"/><circle cx="3" cy="10" r="15"/><circle cx="27" cy="-2" r="13"/></g><g fill="${petalColors[0]}" stroke="#fff" stroke-opacity=".85"><circle cx="-24" cy="-9" r="6"/><circle cx="-30" cy="-3" r="5"/><circle cx="-18" cy="-3" r="5"/><circle cx="8" cy="-4" r="7"/><circle cx="1" cy="3" r="5"/><circle cx="15" cy="3" r="5"/><circle cx="30" cy="-12" r="6"/><circle cx="24" cy="-6" r="5"/><circle cx="36" cy="-6" r="5"/></g><path d="M-39-12q8-11 17-8m34 5q8-10 15-6" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>`;
+        }
+        if (type === 'pond') return `<path d="M-55 0q8-25 34-18 25-25 44-5 30-7 34 22-9 24-37 23-22 20-45 3-27 3-30-25Z" fill="url(#plannerWater)" stroke="#e6ffff" stroke-width="2"/><path d="M-30-1q12-8 25 0t28 0m-42 12q12-7 23 0t22 0" fill="none" stroke="#fff" stroke-opacity=".86" stroke-width="2"/><path d="M-35-12q9-7 18-5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>`;
+        if (type === 'path') return `<path d="M-57 8Q-28-25 0 7t57-1" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="17" stroke-linecap="round"/><path d="M-57 8Q-28-25 0 7t57-1" fill="none" stroke="#d7f2e3" stroke-opacity=".9" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>`;
+        if (type === 'greenhouse' || type === 'conservatory') {
+          const width = type === 'conservatory' ? 63 : 53;
+          const roof = type === 'conservatory' ? `M-${width} 8Q0-60 ${width} 8` : `M-${width} 4 0-30 ${width} 4`;
+          const outline = type === 'conservatory'
+            ? `<path d="M-${width} 8Q0-60 ${width} 8v22h-${width}Z" fill="url(#plannerGlass)" stroke="#effff7" stroke-width="2"/><path d="M-${width} 8Q0-60 ${width} 8M-31-19v49M0-42v72M31-19v49M-${width} 8 0 30 ${width} 8" fill="none" stroke="#effff7" stroke-opacity=".72" stroke-width="1.5"/>`
+            : `<path d="M-${width} 4 0-30 ${width} 4v29h-${width}Z" fill="url(#plannerGlass)" stroke="#effff7" stroke-width="2"/><path d="M-${width} 4 0 33 ${width} 4M0-30v63M-27-13v41M27-13v41" fill="none" stroke="#effff7" stroke-opacity=".76" stroke-width="1.5"/>`;
+          return `${outline}<path d="${roof}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>`;
+        }
+        if (type === 'beds') return `<path d="m-55-12 55-29 55 29v34L0 50l-55-28Z" fill="url(#plannerGlassWarm)" stroke="#fff" stroke-opacity=".88" stroke-width="1.5"/><path d="M-39-15 0 7l39-22M-37-4l37 21 37-21M0 7v43" fill="none" stroke="#fff" stroke-opacity=".76" stroke-width="1.5"/><path d="M-28-1v22m19-12v23M10 0v22m18-32v21" stroke="#a8e6c9" stroke-width="4" stroke-linecap="round"/>`;
+        const roofColor = type === 'restaurant' ? 'url(#plannerGlassWarm)' : 'url(#plannerGlass)';
+        const roofHeight = type === 'homestay' ? 43 : 34;
+        return `<path d="m-43-5 43-25 43 25v38h-86Z" fill="${roofColor}" stroke="#fff" stroke-opacity=".9" stroke-width="2"/><path d="m-51-5 51-${roofHeight} 51 25-8 6L0-21-43 2Z" fill="url(#plannerGlassWarm)" stroke="#fff" stroke-opacity=".86" stroke-width="1.5"/><path d="M-10 12h20v21h-20zm-25-7h12v12h-12zm48 0h12v12H23z" fill="#eafff8" fill-opacity=".72" stroke="#fff" stroke-opacity=".86"/><path d="M0 33V12M-37-2v29M37-2v29" fill="none" stroke="#fff" stroke-opacity=".68" stroke-width="1.4"/>`;
+      }
+      function renderAsset(item) {
+        const id = escapeHtml(item.id);
+        const label = escapeHtml(itemLabel(item));
+        return `<g class="planner-asset${selectedId === item.id ? ' selected' : ''}" data-item-id="${id}" transform="translate(${item.x} ${item.y})" filter="url(#plannerShadow)"><ellipse class="asset-shadow" cy="34" rx="60" ry="13"/><ellipse class="select-ring" cy="3" rx="73" ry="55"/><g>${assetArt(item.type, label)}</g><text y="69" text-anchor="middle">${label}</text></g>`;
+      }
+      function renderTimeline() {
+        const wrapper = document.getElementById('plannerTimeline');
+        wrapper.replaceChildren();
+        PHASES.forEach((phase, index) => {
+          const phaseTasks = state.tasks.filter((task) => task.phase === phase.id);
+          const complete = phaseTasks.filter((task) => task.done).length;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `planner-panel glass-soft planner-phase-card${state.phase === phase.id ? ' active' : ''}`;
+          card.innerHTML = `<span class="card-kicker ${index === 2 ? 'emerald' : index === 3 ? 'terra' : ''}">Phase 0${index + 1}</span><strong>${phase.name}</strong><small>${phase.date} · ${phaseTasks.length} tasks</small><div class="planner-progress"><span style="width:${phaseTasks.length ? complete / phaseTasks.length * 100 : 0}%"></span></div>`;
+          card.addEventListener('click', () => { state.phase = phase.id; render(); });
+          wrapper.appendChild(card);
+        });
+      }
+      function render() {
+        const phase = currentPhase();
+        const phaseItems = state.items.filter((item) => item.phase === state.phase);
+        const phaseStrokes = state.strokes.filter((stroke) => stroke.phase === state.phase);
+        document.getElementById('plannerActivePhaseName').textContent = phase.name;
+        document.getElementById('plannerActivePhaseDate').textContent = phase.date;
+        document.getElementById('plannerScheduleName').textContent = `${phase.name} tasks`;
+        document.getElementById('plannerScheduleDate').textContent = phase.date;
+        phaseTabs.replaceChildren();
+        PHASES.forEach((entry, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = `planner-btn subtle${entry.id === state.phase ? ' active' : ''}`;
+          button.textContent = `0${index + 1} ${entry.short}`;
+          button.addEventListener('click', () => { state.phase = entry.id; selectedId = null; render(); });
+          phaseTabs.appendChild(button);
+        });
+        itemsLayer.innerHTML = phaseItems.map(renderAsset).join('');
+        strokesLayer.innerHTML = phaseStrokes.map((stroke) => `<polyline points="${escapeHtml(stroke.points)}" fill="none" stroke="#e69674" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9" pointer-events="none"/>`).join('');
+        const quickTasks = document.getElementById('plannerQuickTasks');
+        const scheduleTasks = document.getElementById('plannerScheduleTasks');
+        quickTasks.replaceChildren();
+        scheduleTasks.replaceChildren();
+        state.tasks.filter((task) => task.phase === state.phase).forEach((task) => {
+          quickTasks.appendChild(phaseTaskElement(task));
+          scheduleTasks.appendChild(phaseTaskElement(task));
+        });
+        if (!quickTasks.childElementCount) quickTasks.textContent = 'No phase tasks yet.';
+        if (!scheduleTasks.childElementCount) scheduleTasks.textContent = 'No phase tasks yet.';
+        renderTimeline();
+        document.querySelectorAll('[data-planner-concept]').forEach((button) => {
+          button.classList.toggle('active', button.dataset.plannerConcept === state.concept);
+          button.setAttribute('aria-pressed', String(button.dataset.plannerConcept === state.concept));
+        });
+        scheduleSave();
+      }
+      function addAsset(type) {
+        const sameType = state.items.filter((item) => item.type === type).length;
+        const id = `${type}-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
+        state.items.push({ id, type, x: 455 + (sameType % 3) * 32, y: 250 + (sameType % 2) * 35, phase: state.phase });
+        selectedId = id;
+        tool = 'select';
+        render();
+      }
+      function pointFromEvent(event) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: (event.clientX - rect.left) * 1000 / rect.width, y: (event.clientY - rect.top) * 510 / rect.height };
+      }
+      palette.innerHTML = ASSETS.map((asset) => `<button type="button" class="planner-btn" data-asset-type="${asset.type}"><span aria-hidden="true">${asset.icon}</span>${asset.name}</button>`).join('');
+      palette.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-asset-type]');
+        if (button) addAsset(button.dataset.assetType);
+      });
+      document.querySelectorAll('[data-planner-view]').forEach((button) => button.addEventListener('click', () => {
+        const view = button.dataset.plannerView;
+        document.querySelectorAll('[data-planner-view]').forEach((tab) => {
+          const active = tab.dataset.plannerView === view;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.planner-screen').forEach((panel) => { panel.hidden = panel.id !== `plannerView-${view}`; });
+      }));
+      document.querySelectorAll('[data-planner-tool]').forEach((button) => button.addEventListener('click', () => {
+        tool = button.dataset.plannerTool;
+        document.querySelectorAll('[data-planner-tool]').forEach((tab) => tab.classList.toggle('active', tab === button));
+        canvas.classList.toggle('draw-mode', tool === 'draw');
+      }));
+      document.querySelectorAll('[data-planner-concept]').forEach((button) => button.addEventListener('click', () => {
+        state.concept = button.dataset.plannerConcept;
+        state.phase = 'phase-3';
+        selectedId = state.items.find((item) => item.type === state.concept)?.id || null;
+        render();
+      }));
+      document.getElementById('plannerUndo').addEventListener('click', () => {
+        const lastIndex = state.strokes.map((stroke) => stroke.phase).lastIndexOf(state.phase);
+        if (lastIndex >= 0) { state.strokes.splice(lastIndex, 1); render(); }
+      });
+      document.getElementById('plannerDelete').addEventListener('click', () => {
+        if (!selectedId) return;
+        state.items = state.items.filter((item) => item.id !== selectedId);
+        selectedId = null;
+        render();
+      });
+      document.getElementById('plannerTaskForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const input = document.getElementById('plannerTaskInput');
+        const title = input.value.trim();
+        if (!title) return;
+        state.tasks.push({ id: `task-${Date.now()}`, title: title.slice(0, 100), phase: state.phase, done: false });
+        input.value = '';
+        render();
+        input.focus();
+      });
+      canvas.addEventListener('pointerdown', (event) => {
+        if (event.button !== undefined && event.button !== 0) return;
+        const group = event.target.closest('[data-item-id]');
+        const point = pointFromEvent(event);
+        canvas.setPointerCapture(event.pointerId);
+        if (tool === 'select' && group) {
+          const item = state.items.find((entry) => entry.id === group.dataset.itemId);
+          if (!item) return;
+          selectedId = item.id;
+          interaction = { kind: 'drag', id: item.id, dx: point.x - item.x, dy: point.y - item.y };
+          render();
+        } else if (tool === 'draw') {
+          const id = `sketch-${Date.now()}`;
+          state.strokes.push({ id, phase: state.phase, points: `${point.x},${point.y}` });
+          interaction = { kind: 'draw', id };
+          render();
+        } else {
+          selectedId = null;
+          interaction = null;
+          render();
+        }
+      });
+      canvas.addEventListener('pointermove', (event) => {
+        if (!interaction) return;
+        const point = pointFromEvent(event);
+        if (interaction.kind === 'drag') {
+          const item = state.items.find((entry) => entry.id === interaction.id);
+          if (!item) return;
+          item.x = Math.max(58, Math.min(942, point.x - interaction.dx));
+          item.y = Math.max(70, Math.min(455, point.y - interaction.dy));
+        } else {
+          const stroke = state.strokes.find((entry) => entry.id === interaction.id);
+          if (stroke) stroke.points += ` ${point.x},${point.y}`;
+        }
+        render();
+      });
+      ['pointerup', 'pointercancel'].forEach((name) => canvas.addEventListener(name, () => { interaction = null; }));
+      render();
     })();
   </script>
 </body>
