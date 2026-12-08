@@ -941,13 +941,13 @@
     .planner-btn:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.42); }
     .planner-btn.active { color: #07140e; background: linear-gradient(135deg,#d9fff0,#8cd8b5); border-color: rgba(255,255,255,.72); box-shadow: 0 5px 18px rgba(89,192,145,.2), inset 0 1px 2px #fff; }
     .planner-btn.subtle { padding: 7px 9px; font-size: .66rem; }
-    .planner-layout { display: grid; grid-template-columns: minmax(0,1fr) 238px; gap: 11px; align-items: stretch; }
+    .planner-layout { display: grid; grid-template-columns: minmax(0,1fr) 210px; gap: 11px; align-items: stretch; }
     .planner-board, .planner-aside, .planner-panel { border: 1px solid rgba(255,255,255,.2); border-radius: 16px; background: var(--glass-bg); box-shadow: var(--glass-shadow); backdrop-filter: blur(10px) saturate(155%); -webkit-backdrop-filter: blur(10px) saturate(155%); }
     .planner-board { min-width: 0; overflow: hidden; padding: 10px; }
     .planner-board-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding: 0 2px 8px; }
     .planner-board-head strong { font-size: .77rem; color: #fff; }
     .planner-board-head span { font-size: .65rem; color: var(--text-subtle); }
-    .planner-canvas { display:block; width:100%; height:auto; aspect-ratio:1000/510; border-radius: 12px; background: radial-gradient(ellipse at 18% 18%,rgba(145,188,149,.23),transparent 36%),radial-gradient(ellipse at 82% 82%,rgba(68,139,112,.18),transparent 38%),#101c18; touch-action:none; -webkit-user-select:none; -moz-user-select:none; user-select:none; }
+    .planner-canvas { display:block; width:100%; height:auto; aspect-ratio:1000/600; border-radius: 12px; background: radial-gradient(ellipse at 18% 18%,rgba(145,188,149,.23),transparent 36%),radial-gradient(ellipse at 82% 82%,rgba(68,139,112,.18),transparent 38%),#101c18; touch-action:none; -webkit-user-select:none; -moz-user-select:none; user-select:none; }
     .planner-canvas.draw-mode { cursor:crosshair; }
     .planner-asset { cursor:grab; touch-action:none; }
     .planner-asset:active { cursor:grabbing; }
@@ -955,6 +955,15 @@
     .planner-asset .asset-shadow { fill:rgba(0,0,0,.24); }
     .planner-asset.selected .select-ring { opacity:1; }
     .planner-asset .select-ring { opacity:0; fill:rgba(135,226,183,.12); stroke:#a8e6c9; stroke-width:2; stroke-dasharray:6 5; }
+    .planner-asset .resize-knob { cursor:nwse-resize; touch-action:none; }
+    .planner-size-control { border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:8px; background:rgba(255,255,255,.04); }
+    .planner-size-control label { display:flex; justify-content:space-between; color:var(--text-muted); font-size:.65rem; }
+    .planner-size-control output { color:var(--emerald); font-weight:700; }
+    .planner-size-control input { display:block; width:100%; margin:8px 0 3px; accent-color:#a8e6c9; }
+    .planner-size-control input:disabled { opacity:.42; }
+    .planner-size-control small { color:var(--text-subtle); font-size:.58rem; line-height:1.35; }
+    .planner-btn.danger { color:#ffc0b0; border-color:rgba(230,150,116,.42); }
+    .planner-btn.danger:hover { background:rgba(184,93,59,.2); }
     .planner-aside { padding: 11px; display:flex; flex-direction:column; gap:10px; }
     .planner-aside-title { font-size:.65rem; text-transform:uppercase; letter-spacing:.14em; color:var(--emerald); font-weight:700; }
     .planner-aside-copy { color:var(--text-subtle); font-size:.64rem; line-height:1.45; margin-top:-6px; }
@@ -1034,7 +1043,7 @@
       .planner-schedule-list { grid-template-columns:1fr; }
       .planner-add-task { width:100%; }
       .planner-add-task input { min-width:0; flex:1; }
-      .planner-canvas { aspect-ratio:4/3; }
+      .planner-canvas { aspect-ratio:1000/600; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2124,7 +2133,7 @@
                 <button type="button" class="planner-btn subtle" id="plannerUndo">Undo</button>
               </div>
             </div>
-            <svg id="plannerCanvas" class="planner-canvas" viewBox="0 0 1000 510" role="img" aria-label="Interactive isometric farm layout. Drag glass structures or draw a route.">
+            <svg id="plannerCanvas" class="planner-canvas" viewBox="0 0 1000 600" role="img" aria-label="Interactive farm map. Drag glass structures to arrange and resize them, or draw a route.">
               <defs>
                 <linearGradient id="plannerGround" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#294538" /><stop offset=".55" stop-color="#203b31" /><stop offset="1" stop-color="#182e28" /></linearGradient>
                 <linearGradient id="plannerGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".85" /><stop offset=".42" stop-color="#a8e6c9" stop-opacity=".48" /><stop offset="1" stop-color="#fff" stop-opacity=".15" /></linearGradient>
@@ -2134,10 +2143,10 @@
                 <filter id="plannerShadow" x="-35%" y="-35%" width="170%" height="190%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#020906" flood-opacity=".5" /></filter>
                 <pattern id="plannerDots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9ffea" fill-opacity=".12" /></pattern>
               </defs>
-              <rect width="1000" height="510" rx="14" fill="url(#plannerGround)" />
-              <image href="../images/FarmMap.webp" x="105" y="0" width="790" height="510" preserveAspectRatio="xMidYMid meet" opacity=".82" />
-              <rect width="1000" height="510" rx="14" fill="#102018" fill-opacity=".13" />
-              <rect width="1000" height="510" rx="14" fill="url(#plannerDots)" />
+              <rect width="1000" height="600" rx="14" fill="url(#plannerGround)" />
+              <image href="../images/FarmMap.webp" x="90" y="25" width="820" height="550" preserveAspectRatio="xMidYMid meet" opacity=".82" />
+              <rect width="1000" height="600" rx="14" fill="#102018" fill-opacity=".13" />
+              <rect width="1000" height="600" rx="14" fill="url(#plannerDots)" />
               <g id="plannerStrokes"></g>
               <g id="plannerItems"></g>
               <g transform="translate(950 48)" opacity=".8"><text text-anchor="middle" fill="#d7f5e4" font-size="14" font-family="Verdana">N</text><path d="m0 8-6 14h12Z" fill="#d7f5e4" /></g>
@@ -2153,6 +2162,12 @@
               <button type="button" class="planner-btn subtle" id="plannerDelete">Remove selected</button>
               <button type="button" class="planner-btn subtle" data-planner-view="timeline">Edit schedule</button>
             </div>
+            <div class="planner-size-control">
+              <label for="plannerResizeRange"><span>Selected size</span><output id="plannerResizeValue">—</output></label>
+              <input id="plannerResizeRange" type="range" min="0.6" max="1.8" step="0.05" value="1" disabled />
+              <small>Drag the glowing corner handle or use this slider.</small>
+            </div>
+            <button type="button" class="planner-btn danger" id="plannerClearAll">Clear all layout &amp; sketches</button>
           </aside>
         </div>
       </div>
@@ -2583,7 +2598,7 @@
       const state = {
         items: (saved?.items || STARTER_ITEMS).filter((item) => item && assetTypes.includes(item.type) && phaseIds.includes(item.phase) && Number.isFinite(item.x) && Number.isFinite(item.y)).map((item) => ({
           id: /^[\w-]{1,60}$/.test(item.id) ? item.id : `asset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          type: item.type, x: Math.max(55, Math.min(945, item.x)), y: Math.max(70, Math.min(460, item.y)), phase: item.phase,
+          type: item.type, x: Math.max(55, Math.min(945, item.x)), y: Math.max(70, Math.min(545, item.y)), phase: item.phase, size: Number.isFinite(item.size) ? Math.max(.6, Math.min(1.8, item.size)) : 1,
         })),
         strokes: (saved?.strokes || []).filter((stroke) => stroke && phaseIds.includes(stroke.phase) && typeof stroke.points === 'string' && stroke.points.length < 50000),
         tasks: (saved?.tasks || STARTER_TASKS).filter((task) => task && phaseIds.includes(task.phase) && typeof task.title === 'string').map((task) => ({
@@ -2664,7 +2679,12 @@
       function renderAsset(item) {
         const id = escapeHtml(item.id);
         const label = escapeHtml(itemLabel(item));
-        return `<g class="planner-asset${selectedId === item.id ? ' selected' : ''}" data-item-id="${id}" transform="translate(${item.x} ${item.y})" filter="url(#plannerShadow)"><ellipse class="asset-shadow" cy="34" rx="60" ry="13"/><ellipse class="select-ring" cy="3" rx="73" ry="55"/><g>${assetArt(item.type, label)}</g><text y="69" text-anchor="middle">${label}</text></g>`;
+        const selected = selectedId === item.id;
+        return `<g class="planner-asset${selected ? ' selected' : ''}" data-item-id="${id}" transform="translate(${item.x} ${item.y}) scale(${item.size})" filter="url(#plannerShadow)"><ellipse class="asset-shadow" cy="34" rx="60" ry="13"/><ellipse class="select-ring" cy="3" rx="73" ry="55"/><g>${assetArt(item.type, label)}</g><text y="69" text-anchor="middle">${label}</text>${selected ? `<g class="resize-knob" data-resize-id="${id}"><circle cx="64" cy="45" r="10" fill="#062217" fill-opacity=".92" stroke="#d9fff0" stroke-width="2"/><path d="m60 48 7-7m-3 7 3-3" stroke="#d9fff0" stroke-width="1.5" stroke-linecap="round"/></g>` : ''}</g>`;
+      }
+      function renderCanvas() {
+        itemsLayer.innerHTML = state.items.filter((item) => item.phase === state.phase).map(renderAsset).join('');
+        strokesLayer.innerHTML = state.strokes.filter((stroke) => stroke.phase === state.phase).map((stroke) => `<polyline points="${escapeHtml(stroke.points)}" fill="none" stroke="#e69674" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9" pointer-events="none"/>`).join('');
       }
       function renderTimeline() {
         const wrapper = document.getElementById('plannerTimeline');
@@ -2682,8 +2702,6 @@
       }
       function render() {
         const phase = currentPhase();
-        const phaseItems = state.items.filter((item) => item.phase === state.phase);
-        const phaseStrokes = state.strokes.filter((stroke) => stroke.phase === state.phase);
         document.getElementById('plannerActivePhaseName').textContent = phase.name;
         document.getElementById('plannerActivePhaseDate').textContent = phase.date;
         document.getElementById('plannerScheduleName').textContent = `${phase.name} tasks`;
@@ -2697,8 +2715,12 @@
           button.addEventListener('click', () => { state.phase = entry.id; selectedId = null; render(); });
           phaseTabs.appendChild(button);
         });
-        itemsLayer.innerHTML = phaseItems.map(renderAsset).join('');
-        strokesLayer.innerHTML = phaseStrokes.map((stroke) => `<polyline points="${escapeHtml(stroke.points)}" fill="none" stroke="#e69674" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9" pointer-events="none"/>`).join('');
+        renderCanvas();
+        const selectedItem = state.items.find((item) => item.id === selectedId && item.phase === state.phase);
+        const resizeRange = document.getElementById('plannerResizeRange');
+        resizeRange.disabled = !selectedItem;
+        resizeRange.value = selectedItem ? selectedItem.size : 1;
+        document.getElementById('plannerResizeValue').textContent = selectedItem ? `${Math.round(selectedItem.size * 100)}%` : '—';
         const quickTasks = document.getElementById('plannerQuickTasks');
         const scheduleTasks = document.getElementById('plannerScheduleTasks');
         quickTasks.replaceChildren();
@@ -2719,14 +2741,14 @@
       function addAsset(type) {
         const sameType = state.items.filter((item) => item.type === type).length;
         const id = `${type}-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
-        state.items.push({ id, type, x: 455 + (sameType % 3) * 32, y: 250 + (sameType % 2) * 35, phase: state.phase });
+        state.items.push({ id, type, x: 455 + (sameType % 3) * 32, y: 280 + (sameType % 2) * 35, phase: state.phase, size: 1 });
         selectedId = id;
         tool = 'select';
         render();
       }
       function pointFromEvent(event) {
         const rect = canvas.getBoundingClientRect();
-        return { x: (event.clientX - rect.left) * 1000 / rect.width, y: (event.clientY - rect.top) * 510 / rect.height };
+        return { x: (event.clientX - rect.left) * 1000 / rect.width, y: (event.clientY - rect.top) * 600 / rect.height };
       }
       palette.innerHTML = ASSETS.map((asset) => `<button type="button" class="planner-btn" data-asset-type="${asset.type}"><span aria-hidden="true">${asset.icon}</span>${asset.name}</button>`).join('');
       palette.addEventListener('click', (event) => {
@@ -2763,6 +2785,21 @@
         selectedId = null;
         render();
       });
+      document.getElementById('plannerClearAll').addEventListener('click', () => {
+        if (!window.confirm('Clear every placed structure and sketch from all phases? Your phase tasks will be kept.')) return;
+        state.items = [];
+        state.strokes = [];
+        selectedId = null;
+        render();
+      });
+      document.getElementById('plannerResizeRange').addEventListener('input', (event) => {
+        const item = state.items.find((entry) => entry.id === selectedId && entry.phase === state.phase);
+        if (!item) return;
+        item.size = Number(event.target.value);
+        document.getElementById('plannerResizeValue').textContent = `${Math.round(item.size * 100)}%`;
+        renderCanvas();
+        scheduleSave();
+      });
       document.getElementById('plannerTaskForm').addEventListener('submit', (event) => {
         event.preventDefault();
         const input = document.getElementById('plannerTaskInput');
@@ -2775,9 +2812,18 @@
       });
       canvas.addEventListener('pointerdown', (event) => {
         if (event.button !== undefined && event.button !== 0) return;
+        const resizeHandle = event.target.closest('[data-resize-id]');
         const group = event.target.closest('[data-item-id]');
         const point = pointFromEvent(event);
         canvas.setPointerCapture(event.pointerId);
+        if (tool === 'select' && resizeHandle) {
+          const item = state.items.find((entry) => entry.id === resizeHandle.dataset.resizeId);
+          if (!item) return;
+          selectedId = item.id;
+          interaction = { kind: 'resize', id: item.id, startX: point.x, startY: point.y, startSize: item.size };
+          render();
+          return;
+        }
         if (tool === 'select' && group) {
           const item = state.items.find((entry) => entry.id === group.dataset.itemId);
           if (!item) return;
@@ -2802,12 +2848,19 @@
           const item = state.items.find((entry) => entry.id === interaction.id);
           if (!item) return;
           item.x = Math.max(58, Math.min(942, point.x - interaction.dx));
-          item.y = Math.max(70, Math.min(455, point.y - interaction.dy));
+          item.y = Math.max(70, Math.min(545, point.y - interaction.dy));
+        } else if (interaction.kind === 'resize') {
+          const item = state.items.find((entry) => entry.id === interaction.id);
+          if (!item) return;
+          item.size = Math.max(.6, Math.min(1.8, interaction.startSize + ((point.x - interaction.startX) + (point.y - interaction.startY)) / 190));
+          document.getElementById('plannerResizeRange').value = item.size;
+          document.getElementById('plannerResizeValue').textContent = `${Math.round(item.size * 100)}%`;
         } else {
           const stroke = state.strokes.find((entry) => entry.id === interaction.id);
           if (stroke) stroke.points += ` ${point.x},${point.y}`;
         }
-        render();
+        renderCanvas();
+        scheduleSave();
       });
       ['pointerup', 'pointercancel'].forEach((name) => canvas.addEventListener(name, () => { interaction = null; }));
       render();
