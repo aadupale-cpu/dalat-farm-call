@@ -15,10 +15,10 @@
       --terracotta-deep: #b85d3b;
       --emerald: #a8e6c9;
       --emerald-deep: #5ca886;
-      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.09) 100%);
-      --glass-bg-soft: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(255, 255, 255, 0.07) 100%);
-      --glass-border: rgba(255, 255, 255, 0.38);
-      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.52), inset 0 -2px 6px rgba(255, 255, 255, 0.10), inset 1.5px 0 4px rgba(255, 255, 255, 0.22);
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.025) 48%, rgba(255, 255, 255, 0.055) 100%);
+      --glass-bg-soft: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 55%, rgba(255, 255, 255, 0.04) 100%);
+      --glass-border: rgba(255, 255, 255, 0.26);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.24), inset 0 -2px 6px rgba(255, 255, 255, 0.05), inset 1.5px 0 4px rgba(255, 255, 255, 0.10);
       --lx: 50%;
       --ly: 25%;
       --scroll-y: 0;
@@ -286,8 +286,8 @@
       background: var(--glass-bg-soft);
       backdrop-filter: blur(4px) saturate(145%);
       -webkit-backdrop-filter: blur(4px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22), inset 0 2px 2px rgba(255, 255, 255, 0.42), inset 0 -1px 3px rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22), inset 0 2px 2px rgba(255, 255, 255, 0.20), inset 0 -1px 3px rgba(255, 255, 255, 0.05);
       border-radius: 14px;
       padding: 13px 15px;
       transition: border-color 180ms ease;
@@ -307,9 +307,10 @@
       pointer-events: none;
       z-index: 2;
       mix-blend-mode: screen;
+      opacity: 0.35;
       background:
-        radial-gradient(circle at var(--lx, 50%) var(--ly, 25%), rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 24%, rgba(255, 255, 255, 0) 56%),
-        linear-gradient(115deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0.14) 48%, rgba(255, 255, 255, 0) 62%);
+        radial-gradient(circle at var(--lx, 50%) var(--ly, 25%), rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 24%, rgba(255, 255, 255, 0) 56%),
+        linear-gradient(115deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0.07) 48%, rgba(255, 255, 255, 0) 62%);
     }
 
     .glass::after,
@@ -321,7 +322,8 @@
       padding: 1.25px;
       pointer-events: none;
       z-index: 3;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(168, 230, 201, 0.22) 38%, rgba(255, 255, 255, 0.08) 65%, rgba(230, 150, 116, 0.28) 100%);
+      opacity: 0.55;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(168, 230, 201, 0.12) 38%, rgba(255, 255, 255, 0.04) 65%, rgba(230, 150, 116, 0.15) 100%);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -330,12 +332,12 @@
 
     .glass-emerald {
       border-color: rgba(168, 230, 201, 0.38);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(168, 230, 201, 0.05) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(168, 230, 201, 0.05) 100%);
     }
 
     .glass-terra {
       border-color: rgba(238, 168, 138, 0.40);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(230, 150, 116, 0.06) 100%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(230, 150, 116, 0.06) 100%);
     }
 
     /* Grids */
