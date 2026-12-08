@@ -105,6 +105,9 @@
       z-index: 1;
       width: 100%;
       height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: #0b0d10;
     }
 
     .slide {
@@ -148,7 +151,7 @@
       -o-object-fit: cover;
          object-fit: cover;
       filter: saturate(1.08) contrast(1.04);
-      transform: translate3d(0, calc(var(--scroll-y, 0) * 0.24px), 0) scale(calc(1.04 + min(var(--scroll-y, 0), 600) * 0.00012));
+      transform: translate3d(0, calc(var(--scroll-y, 0) * 0.24px), 0) scale(1.04);
       will-change: transform;
       mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 52%, rgba(0, 0, 0, 0.42) 80%, rgba(0, 0, 0, 0) 100%);
       -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 52%, rgba(0, 0, 0, 0.42) 80%, rgba(0, 0, 0, 0) 100%);
@@ -996,7 +999,7 @@
     <!-- SLIDE 1: COVER -->
     <section class="slide active" data-slide="1" data-title="Operational Turnaround & Living Botanical Masterplan" data-sub="Executive Cover · 40 Vạn Thành, Đà Lạt">
       <div class="slide-bg" aria-hidden="true">
-        <img src="/dalat-farm-call/assets/943779799_960531246990394_6448401095093806885_n-BPDVV3vq.jpg" alt="" />
+        <img src="/dalat-farm-call/assets/943779799_960531246990394_6448401095093806885_n-BPDVV3vq.jpg" alt="" fetchpriority="high" />
         <div class="slide-bg-scrim"></div>
       </div>
       <div class="slide-inner">
