@@ -504,28 +504,49 @@
     }
 
     .flow-chart {
-      min-height: 150px;
+      display: block;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
       overflow: visible;
     }
 
     .flow-chart text {
       paint-order: stroke fill;
-      stroke: rgba(11, 13, 16, 0.16);
-      stroke-width: 1px;
+      stroke: rgba(11, 13, 16, 0.28);
+      stroke-width: 1.5px;
       stroke-linejoin: round;
     }
 
     .flow-chart .flow-kicker {
-      font-size: 11px !important;
-      letter-spacing: 0.02em;
+      font-size: 15px !important;
+      letter-spacing: 0.04em;
     }
 
     .flow-chart .flow-title {
-      font-size: 13px !important;
+      font-size: 20px !important;
     }
 
     .flow-chart .flow-detail {
-      font-size: 11.5px !important;
+      font-size: 16px !important;
+    }
+
+    .flow-layout {
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    }
+
+    .flow-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+      min-height: 320px;
+      padding: 18px 20px;
+    }
+
+    .flow-panel .card-kicker {
+      margin-bottom: 12px !important;
+      font-size: 12px;
     }
 
     .week-grid {
@@ -920,8 +941,16 @@
       .grid-5,
       .grid-asymmetric,
       .grid-asymmetric-rev,
+      .flow-layout,
       .concept-strip {
         grid-template-columns: 1fr;
+      }
+      .flow-panel {
+        min-height: 300px;
+        overflow-x: auto;
+      }
+      .flow-chart {
+        min-width: 760px;
       }
       .progress-track {
         display: none;
@@ -1298,7 +1327,7 @@
           </p>
         </div>
 
-        <div class="grid-asymmetric-rev" style="align-items: stretch;">
+        <div class="grid-asymmetric-rev flow-layout" style="align-items: stretch;">
           <button type="button" class="concept-thumb" data-lightbox-title="40 Vạn Thành · 16-Zone Property Masterplan Map" style="height: 100%;">
             <div class="concept-img-wrap" style="height: 100%; min-height: 165px;">
               <img src="/dalat-farm-call/assets/FarmMap-B4f87OAE.webp" alt="40 Vạn Thành 16-Zone Masterplan Map" loading="lazy" />
@@ -1307,9 +1336,9 @@
             <div class="concept-caption">40 Vạn Thành · 16-Zone Site Map (Click to Enlarge)</div>
           </button>
 
-          <div class="glass" style="padding: 12px 14px; display: flex; flex-direction: column; justify-content: center;">
-            <div class="card-kicker emerald" style="margin-bottom: 6px;">Operational &amp; Guest Flow Loop</div>
-            <svg class="flow-chart" viewBox="0 0 760 128" width="100%" height="auto" role="img" aria-label="16-Zone Operational & Guest Flow Diagram">
+          <div class="glass flow-panel">
+            <div class="card-kicker emerald">Operational &amp; Guest Flow Loop</div>
+            <svg class="flow-chart" viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="16-Zone Operational & Guest Flow Diagram">
               <defs>
                 <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#2e9e6c" stop-opacity="0.38"/>
@@ -1319,42 +1348,42 @@
                   <stop offset="0%" stop-color="#b85d3b" stop-opacity="0.4"/>
                   <stop offset="100%" stop-color="#69311d" stop-opacity="0.22"/>
                 </linearGradient>
-                <marker id="arrowE" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                  <path d="M0,1 L6,3.5 L0,6 Z" fill="#7ee2b4"/>
+                <marker id="arrowE" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 Z" fill="#7ee2b4"/>
                 </marker>
-                <marker id="arrowT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                  <path d="M0,1 L6,3.5 L0,6 Z" fill="#e69674"/>
+                <marker id="arrowT" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 Z" fill="#e69674"/>
                 </marker>
               </defs>
-              <rect x="4" y="10" width="170" height="108" rx="12" fill="url(#gEmerald)" stroke="#7ee2b4" stroke-opacity="0.45" stroke-width="1.2"/>
-              <text class="flow-kicker" x="14" y="31" fill="#7ee2b4" font-size="9.5" font-weight="700" font-family="Verdana">ZONE 6 · AGRO</text>
-              <text class="flow-title" x="14" y="54" fill="#f5f2eb" font-size="11.5" font-weight="700" font-family="Century Gothic, Verdana">4 Berry Cultivars</text>
-              <text class="flow-detail" x="14" y="76" fill="#d4ded7" font-size="10" font-family="Verdana">Aquaponics &amp; Greens</text>
-              <text class="flow-detail" x="14" y="98" fill="#a8bab0" font-size="9.5" font-family="Verdana">Isolated Production</text>
+              <rect x="8" y="14" width="224" height="232" rx="18" fill="url(#gEmerald)" stroke="#7ee2b4" stroke-opacity="0.58" stroke-width="2"/>
+              <text class="flow-kicker" x="26" y="66" fill="#7ee2b4" font-size="15" font-weight="700" font-family="Verdana">ZONE 6 · AGRO</text>
+              <text class="flow-title" x="26" y="112" fill="#f5f2eb" font-size="20" font-weight="700" font-family="Century Gothic, Verdana">4 Berry Cultivars</text>
+              <text class="flow-detail" x="26" y="160" fill="#d4ded7" font-size="16" font-family="Verdana">Aquaponics &amp; Greens</text>
+              <text class="flow-detail" x="26" y="198" fill="#a8bab0" font-size="16" font-family="Verdana">Isolated Production</text>
 
-              <line x1="176" y1="64" x2="196" y2="64" stroke="#7ee2b4" stroke-width="1.8" marker-end="url(#arrowE)"/>
+              <line x1="235" y1="130" x2="250" y2="130" stroke="#7ee2b4" stroke-width="3" marker-end="url(#arrowE)"/>
 
-              <rect x="200" y="10" width="170" height="108" rx="12" fill="url(#gEmerald)" stroke="#7ee2b4" stroke-opacity="0.45" stroke-width="1.2"/>
-              <text class="flow-kicker" x="210" y="31" fill="#7ee2b4" font-size="9.5" font-weight="700" font-family="Verdana">ZONE 7 · COLD-CHAIN</text>
-              <text class="flow-title" x="210" y="54" fill="#f5f2eb" font-size="11.5" font-weight="700" font-family="Century Gothic, Verdana">Grade A / B / C</text>
-              <text class="flow-detail" x="210" y="76" fill="#d4ded7" font-size="10" font-family="Verdana">Pre-Cool 4–8°C (&lt;2h)</text>
-              <text class="flow-detail" x="210" y="98" fill="#a8bab0" font-size="9.5" font-family="Verdana">Midnight Saigon Truck</text>
+              <rect x="254" y="14" width="224" height="232" rx="18" fill="url(#gEmerald)" stroke="#7ee2b4" stroke-opacity="0.58" stroke-width="2"/>
+              <text class="flow-kicker" x="272" y="66" fill="#7ee2b4" font-size="15" font-weight="700" font-family="Verdana">ZONE 7 · COLD-CHAIN</text>
+              <text class="flow-title" x="272" y="112" fill="#f5f2eb" font-size="20" font-weight="700" font-family="Century Gothic, Verdana">Grade A / B / C</text>
+              <text class="flow-detail" x="272" y="160" fill="#d4ded7" font-size="16" font-family="Verdana">Pre-Cool 4–8°C (&lt;2h)</text>
+              <text class="flow-detail" x="272" y="198" fill="#a8bab0" font-size="16" font-family="Verdana">Midnight Saigon Truck</text>
 
-              <line x1="372" y1="64" x2="392" y2="64" stroke="#e69674" stroke-width="1.8" marker-end="url(#arrowT)"/>
+              <line x1="481" y1="130" x2="496" y2="130" stroke="#e69674" stroke-width="3" marker-end="url(#arrowT)"/>
 
-              <rect x="396" y="10" width="175" height="108" rx="12" fill="url(#gTerra)" stroke="#e69674" stroke-opacity="0.5" stroke-width="1.2"/>
-              <text class="flow-kicker" x="406" y="31" fill="#e69674" font-size="9.5" font-weight="700" font-family="Verdana">ZONES 13–16 · F&amp;B</text>
-              <text class="flow-title" x="406" y="54" fill="#f5f2eb" font-size="11.5" font-weight="700" font-family="Century Gothic, Verdana">San Hô Đỏ &amp; Café</text>
-              <text class="flow-detail" x="406" y="76" fill="#d4ded7" font-size="10" font-family="Verdana">Homegrown Jam/Wine</text>
-              <text class="flow-detail" x="406" y="98" fill="#a8bab0" font-size="9.5" font-family="Verdana">Edible Flowers &amp; Greens</text>
+              <rect x="500" y="14" width="224" height="232" rx="18" fill="url(#gTerra)" stroke="#e69674" stroke-opacity="0.62" stroke-width="2"/>
+              <text class="flow-kicker" x="518" y="66" fill="#e69674" font-size="15" font-weight="700" font-family="Verdana">ZONES 13–16 · F&amp;B</text>
+              <text class="flow-title" x="518" y="112" fill="#f5f2eb" font-size="20" font-weight="700" font-family="Century Gothic, Verdana">San Hô Đỏ &amp; Café</text>
+              <text class="flow-detail" x="518" y="160" fill="#d4ded7" font-size="16" font-family="Verdana">Homegrown Jam/Wine</text>
+              <text class="flow-detail" x="518" y="198" fill="#a8bab0" font-size="16" font-family="Verdana">Edible Flowers &amp; Greens</text>
 
-              <line x1="573" y1="64" x2="593" y2="64" stroke="#e69674" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowT)"/>
+              <line x1="727" y1="130" x2="742" y2="130" stroke="#e69674" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrowT)"/>
 
-              <rect x="597" y="10" width="158" height="108" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
-              <text class="flow-kicker" x="607" y="31" fill="#f5f2eb" font-size="9.5" font-weight="700" font-family="Verdana">ZONES 5, 10, 12</text>
-              <text class="flow-title" x="607" y="54" fill="#f5f2eb" font-size="11.5" font-weight="700" font-family="Century Gothic, Verdana">Butterfly + Biomes</text>
-              <text class="flow-detail" x="607" y="76" fill="#d4ded7" font-size="10" font-family="Verdana">2,000-Pax Pathways</text>
-              <text class="flow-detail" x="607" y="98" fill="#a8bab0" font-size="9.5" font-family="Verdana">7-House Homestay</text>
+              <rect x="746" y="14" width="246" height="232" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.38)" stroke-width="2"/>
+              <text class="flow-kicker" x="764" y="66" fill="#f5f2eb" font-size="15" font-weight="700" font-family="Verdana">ZONES 5, 10, 12</text>
+              <text class="flow-title" x="764" y="112" fill="#f5f2eb" font-size="20" font-weight="700" font-family="Century Gothic, Verdana">Butterfly + Biomes</text>
+              <text class="flow-detail" x="764" y="160" fill="#d4ded7" font-size="16" font-family="Verdana">2,000-Pax Pathways</text>
+              <text class="flow-detail" x="764" y="198" fill="#a8bab0" font-size="16" font-family="Verdana">7-House Homestay</text>
             </svg>
           </div>
         </div>
