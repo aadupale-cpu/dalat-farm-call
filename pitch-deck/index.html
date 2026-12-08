@@ -22,8 +22,6 @@
       --lx: 50%;
       --ly: 25%;
       --scroll-y: 0;
-      --scroll-v: 0;
-      --sheen-shift: 0deg;
       --font-display: 'Century Gothic', Verdana, sans-serif;
       --font-body: Verdana, 'Century Gothic', sans-serif;
     }
@@ -118,9 +116,10 @@
       flex-direction: column;
       justify-content: center;
       opacity: 0;
+      visibility: hidden;
       transform: translateY(18px) scale(0.99);
       pointer-events: none;
-      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 420ms;
       overflow-y: auto;
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
@@ -128,9 +127,11 @@
 
     .slide.active {
       opacity: 1;
+      visibility: visible;
       transform: translateY(0) scale(1);
       pointer-events: auto;
       z-index: 2;
+      transition-delay: 0s;
     }
 
     /* Full-bleed Real Site Photo Backdrop with seamless fade to default bg */
@@ -152,7 +153,6 @@
          object-fit: cover;
       filter: saturate(1.08) contrast(1.04);
       transform: translate3d(0, calc(var(--scroll-y, 0) * 0.24px), 0) scale(1.04);
-      will-change: transform;
       mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 52%, rgba(0, 0, 0, 0.42) 80%, rgba(0, 0, 0, 0) 100%);
       -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 52%, rgba(0, 0, 0, 0.42) 80%, rgba(0, 0, 0, 0) 100%);
     }
@@ -267,44 +267,31 @@
       font-style: italic;
     }
 
-    @keyframes liquidFloat {
-      0%, 100% {
-        transform: translate3d(0, 0, 0) rotate(var(--sheen-shift, 0deg));
-      }
-      50% {
-        transform: translate3d(2%, -2%, 0) rotate(calc(var(--sheen-shift, 0deg) + 6deg));
-      }
-    }
-
     /* Liquid Glass Cards */
     .glass {
       position: relative;
       overflow: hidden;
       background: var(--glass-bg);
-      backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
-      -webkit-backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      backdrop-filter: blur(4px) saturate(145%);
+      -webkit-backdrop-filter: blur(4px) saturate(145%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: 18px;
       padding: 18px;
-      will-change: transform;
-      transform: perspective(1100px) rotateX(calc(var(--scroll-v, 0) * -0.45deg)) translateY(calc(var(--scroll-v, 0) * -0.65px));
-      transition: transform 140ms ease-out, border-color 180ms ease;
+      transition: border-color 180ms ease;
     }
 
     .glass-soft {
       position: relative;
       overflow: hidden;
       background: var(--glass-bg-soft);
-      backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
-      -webkit-backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      backdrop-filter: blur(4px) saturate(145%);
+      -webkit-backdrop-filter: blur(4px) saturate(145%);
       border: 1px solid rgba(255, 255, 255, 0.32);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22), inset 0 2px 2px rgba(255, 255, 255, 0.42), inset 0 -1px 3px rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       padding: 13px 15px;
-      will-change: transform;
-      transform: perspective(1100px) rotateX(calc(var(--scroll-v, 0) * -0.45deg)) translateY(calc(var(--scroll-v, 0) * -0.65px));
-      transition: transform 140ms ease-out, border-color 180ms ease;
+      transition: border-color 180ms ease;
     }
 
     .glass > *,
@@ -324,7 +311,6 @@
       background:
         radial-gradient(circle at var(--lx, 50%) var(--ly, 25%), rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 24%, rgba(255, 255, 255, 0) 56%),
         linear-gradient(115deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0.14) 48%, rgba(255, 255, 255, 0) 62%);
-      animation: liquidFloat 11s ease-in-out infinite;
     }
 
     .glass::after,
@@ -633,15 +619,13 @@
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
       border: 1px solid rgba(255, 255, 255, 0.34);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24), inset 0 1.5px 2px rgba(255, 255, 255, 0.42);
-      backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
-      -webkit-backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      backdrop-filter: blur(4px) saturate(150%);
+      -webkit-backdrop-filter: blur(4px) saturate(150%);
       cursor: zoom-in;
       text-align: left;
       color: var(--text-main);
       font-family: var(--font-body);
-      will-change: transform;
-      transform: perspective(1100px) rotateX(calc(var(--scroll-v, 0) * -0.35deg)) translateY(calc(var(--scroll-v, 0) * -0.45px));
-      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
     }
 
     .concept-thumb:hover {
@@ -2088,7 +2072,7 @@
         slides[current].classList.add('active');
         slides[current].scrollTop = 0;
         targetScrollY = 0;
-        lastSlideScrollTop = 0;
+        scheduleLiquidUpdate();
 
         counter.textContent = pad(current + 1) + ' / ' + pad(total);
         progressFill.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
@@ -2244,47 +2228,34 @@
         }
       }, { passive: true });
 
-      // Scroll & Pointer Liquid Motion Physics
+      // Animate liquid effects only while their values are changing.
       const rootStyle = document.documentElement.style;
       let targetScrollY = 0;
       let currentScrollY = 0;
-      let targetVelocity = 0;
-      let currentVelocity = 0;
-      let targetSheen = 0;
-      let currentSheen = 0;
       let targetLx = 50;
       let currentLx = 50;
       let targetLy = 25;
       let currentLy = 25;
-      let lastSlideScrollTop = 0;
+      let liquidFrame = 0;
+
+      function scheduleLiquidUpdate() {
+        if (!liquidFrame) liquidFrame = requestAnimationFrame(tickLiquid);
+      }
 
       slides.forEach((slide) => {
         slide.addEventListener('scroll', () => {
           if (!slide.classList.contains('active')) return;
           const st = slide.scrollTop;
-          const delta = st - lastSlideScrollTop;
-          lastSlideScrollTop = st;
           targetScrollY = st;
-          targetVelocity = Math.max(-14, Math.min(14, targetVelocity + delta * 0.38));
-          targetSheen = Math.max(-28, Math.min(28, targetSheen + delta * 0.25));
+          scheduleLiquidUpdate();
         }, { passive: true });
       });
-
-      window.addEventListener('wheel', (e) => {
-        if (lightboxModal.classList.contains('open') || overviewModal.classList.contains('open')) return;
-        const activeSlide = slides[current];
-        const canScroll = activeSlide && activeSlide.scrollHeight > activeSlide.clientHeight + 2;
-        const impulse = Math.max(-12, Math.min(12, e.deltaY * 0.09));
-        if (!canScroll || activeSlide.scrollTop === 0 || activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2) {
-          targetVelocity = Math.max(-14, Math.min(14, targetVelocity + impulse));
-        }
-        targetSheen = Math.max(-32, Math.min(32, targetSheen + impulse * 1.4));
-      }, { passive: true });
 
       window.addEventListener('pointermove', (e) => {
         if (window.innerWidth > 0 && window.innerHeight > 0) {
           targetLx = (e.clientX / window.innerWidth) * 100;
           targetLy = (e.clientY / window.innerHeight) * 100;
+          scheduleLiquidUpdate();
         }
       }, { passive: true });
 
@@ -2292,27 +2263,28 @@
         if (e.touches && e.touches.length && window.innerWidth > 0 && window.innerHeight > 0) {
           targetLx = (e.touches[0].clientX / window.innerWidth) * 100;
           targetLy = (e.touches[0].clientY / window.innerHeight) * 100;
+          scheduleLiquidUpdate();
         }
       }, { passive: true });
 
       function tickLiquid() {
+        liquidFrame = 0;
         currentScrollY += (targetScrollY - currentScrollY) * 0.16;
-        currentVelocity += (targetVelocity - currentVelocity) * 0.18;
-        targetVelocity *= 0.86;
-        currentSheen += (targetSheen - currentSheen) * 0.12;
-        targetSheen *= 0.92;
         currentLx += (targetLx - currentLx) * 0.09;
         currentLy += (targetLy - currentLy) * 0.09;
 
         rootStyle.setProperty('--scroll-y', currentScrollY.toFixed(2));
-        rootStyle.setProperty('--scroll-v', currentVelocity.toFixed(2));
-        rootStyle.setProperty('--sheen-shift', currentSheen.toFixed(2) + 'deg');
         rootStyle.setProperty('--lx', currentLx.toFixed(1) + '%');
         rootStyle.setProperty('--ly', currentLy.toFixed(1) + '%');
 
-        requestAnimationFrame(tickLiquid);
+        if (
+          Math.abs(targetScrollY - currentScrollY) > 0.02 ||
+          Math.abs(targetLx - currentLx) > 0.05 ||
+          Math.abs(targetLy - currentLy) > 0.05
+        ) {
+          scheduleLiquidUpdate();
+        }
       }
-      requestAnimationFrame(tickLiquid);
 
       // Initialize from hash if present
       buildOverview();
