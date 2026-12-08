@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>40 Vạn Thành · Operational Turnaround & Living Botanical Masterplan</title>
+  <style>
+    :root {
+      --bg-deep: #0b0d10;
+      --bg-mid: #12151a;
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.88);
+      --text-subtle: rgba(255, 255, 255, 0.68);
+      --terracotta: #e69674;
+      --terracotta-deep: #b85d3b;
+      --emerald: #a8e6c9;
+      --emerald-deep: #5ca886;
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.09) 100%);
+      --glass-bg-soft: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(255, 255, 255, 0.07) 100%);
+      --glass-border: rgba(255, 255, 255, 0.38);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.52), inset 0 -2px 6px rgba(255, 255, 255, 0.10), inset 1.5px 0 4px rgba(255, 255, 255, 0.22);
+      --lx: 50%;
+      --ly: 25%;
+      --scroll-y: 0;
+      --scroll-v: 0;
+      --sheen-shift: 0deg;
+      --font-display: 'Century Gothic', Verdana, sans-serif;
+      --font-body: Verdana, 'Century Gothic', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0d10;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ambient Background Canvas */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 92%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 92%);
+    }
+
+    .orb {
+      display: none;
+    }
+
+    .orb-1 {
+      width: 58vw;
+      height: 58vw;
+      max-width: 760px;
+      max-height: 760px;
+      top: -18%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(34, 139, 94, 0.34) 0%, rgba(34, 139, 94, 0) 70%);
+    }
+
+    .orb-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 640px;
+      max-height: 640px;
+      bottom: -20%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(196, 102, 65, 0.22) 0%, rgba(196, 102, 65, 0) 70%);
+    }
+
+    .orb-3 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 540px;
+      max-height: 540px;
+      top: 28%;
+      left: 36%;
+      background: radial-gradient(circle, rgba(110, 190, 145, 0.16) 0%, rgba(110, 190, 145, 0) 70%);
+    }
+
+    /* Deck Stage */
+    .deck {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 24px 42px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(18px) scale(0.99);
+      pointer-events: none;
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Full-bleed Real Site Photo Backdrop with seamless fade to default bg */
+    .slide-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .slide-bg img {
+      width: 100%;
+      height: 100%;
+      -o-object-fit: cover;
+         object-fit: cover;
+      filter: saturate(1.08) contrast(1.04);
+      transform: translate3d(0, calc(var(--scroll-y, 0) * 0.24px), 0) scale(calc(1.04 + min(var(--scroll-y, 0), 600) * 0.00012));
+      will-change: transform;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 52%, rgba(0, 0, 0, 0.42) 80%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 52%, rgba(0, 0, 0, 0.42) 80%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .slide-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 32%, rgba(11, 13, 16, 0.14) 0%, rgba(11, 13, 16, 0.42) 72%, rgba(11, 13, 16, 0.80) 100%),
+        linear-gradient(to bottom, rgba(11, 13, 16, 0.28) 0%, rgba(11, 13, 16, 0.18) 42%, rgba(11, 13, 16, 0.72) 82%, #0b0d10 100%);
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1240px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Typography & Header */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      -webkit-backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 10px rgba(230, 150, 116, 0.8);
+    }
+
+    .eyebrow .dot.emerald {
+      background: var(--emerald);
+      box-shadow: 0 0 10px rgba(126, 226, 180, 0.8);
+    }
+
+    .slide-tag {
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      font-weight: 700;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    h1, h2 {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    h1 {
+      font-size: clamp(1.95rem, 3.9vw, 3.4rem);
+      line-height: 1.08;
+    }
+
+    h2 {
+      font-size: clamp(1.42rem, 2.4vw, 2.15rem);
+      line-height: 1.16;
+    }
+
+    .lead {
+      font-family: var(--font-body);
+      font-size: clamp(0.84rem, 1.1vw, 0.96rem);
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 78ch;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .em-terra {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+
+    .em-emerald {
+      color: var(--emerald);
+      font-style: italic;
+    }
+
+    @keyframes liquidFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(var(--sheen-shift, 0deg));
+      }
+      50% {
+        transform: translate3d(2%, -2%, 0) rotate(calc(var(--sheen-shift, 0deg) + 6deg));
+      }
+    }
+
+    /* Liquid Glass Cards */
+    .glass {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg);
+      backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      -webkit-backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 18px;
+      padding: 18px;
+      will-change: transform;
+      transform: perspective(1100px) rotateX(calc(var(--scroll-v, 0) * -0.45deg)) translateY(calc(var(--scroll-v, 0) * -0.65px));
+      transition: transform 140ms ease-out, border-color 180ms ease;
+    }
+
+    .glass-soft {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg-soft);
+      backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      -webkit-backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22), inset 0 2px 2px rgba(255, 255, 255, 0.42), inset 0 -1px 3px rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 13px 15px;
+      will-change: transform;
+      transform: perspective(1100px) rotateX(calc(var(--scroll-v, 0) * -0.45deg)) translateY(calc(var(--scroll-v, 0) * -0.65px));
+      transition: transform 140ms ease-out, border-color 180ms ease;
+    }
+
+    .glass > *,
+    .glass-soft > * {
+      position: relative;
+      z-index: 4;
+    }
+
+    .glass::before,
+    .glass-soft::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      pointer-events: none;
+      z-index: 2;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(circle at var(--lx, 50%) var(--ly, 25%), rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 24%, rgba(255, 255, 255, 0) 56%),
+        linear-gradient(115deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0.14) 48%, rgba(255, 255, 255, 0) 62%);
+      animation: liquidFloat 11s ease-in-out infinite;
+    }
+
+    .glass::after,
+    .glass-soft::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      pointer-events: none;
+      z-index: 3;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(168, 230, 201, 0.22) 38%, rgba(255, 255, 255, 0.08) 65%, rgba(230, 150, 116, 0.28) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .glass-emerald {
+      border-color: rgba(168, 230, 201, 0.38);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(168, 230, 201, 0.05) 100%);
+    }
+
+    .glass-terra {
+      border-color: rgba(238, 168, 138, 0.40);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(230, 150, 116, 0.06) 100%);
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; }
+    .grid-asymmetric { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
+    .grid-asymmetric-rev { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 14px; }
+
+    /* Lists & Badges */
+    .card-kicker {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-kicker.emerald { color: var(--emerald); }
+    .card-kicker.terra { color: var(--terracotta); }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.24;
+    }
+
+    .card-title-sm {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+      line-height: 1.25;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 14px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      line-height: 1.42;
+      color: var(--text-muted);
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .clean-list.terra li::before {
+      background: var(--terracotta);
+    }
+
+    .clean-list li strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 400;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+    }
+
+    .pill.emerald {
+      background: rgba(46, 158, 108, 0.22);
+      border-color: rgba(126, 226, 180, 0.34);
+      color: #c9f7e1;
+    }
+
+    .pill.terra {
+      background: rgba(184, 93, 59, 0.24);
+      border-color: rgba(230, 150, 116, 0.36);
+      color: #fbe1d6;
+    }
+
+    /* Metric Strip */
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.05vw, 1.85rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.12;
+    }
+
+    .metric-label {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Tables / Matrix */
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+    }
+
+    .matrix th {
+      text-align: left;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      padding: 7px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .matrix td {
+      padding: 7px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      vertical-align: top;
+      line-height: 1.36;
+    }
+
+    .matrix tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix td strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .badge-before {
+      color: #f3b59b;
+    }
+
+    .badge-after {
+      color: #9ff0c8;
+      font-weight: 700;
+    }
+
+    /* Cover Specific */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-row span:first-child {
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .meta-row span:last-child {
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Concept Visual Thumbnails & Strip */
+    .concept-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .concept-strip.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .concept-thumb {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24), inset 0 1.5px 2px rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      -webkit-backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      cursor: zoom-in;
+      text-align: left;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      will-change: transform;
+      transform: perspective(1100px) rotateX(calc(var(--scroll-v, 0) * -0.35deg)) translateY(calc(var(--scroll-v, 0) * -0.45px));
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .concept-thumb:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .concept-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: rgba(5, 14, 10, 0.8);
+    }
+
+    .concept-img-wrap img {
+      width: 100%;
+      height: 100%;
+      -o-object-fit: cover;
+         object-fit: cover;
+      display: block;
+      transition: transform 280ms ease;
+    }
+
+    .concept-thumb:hover .concept-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(7, 20, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 9.5px;
+      color: var(--text-main);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .concept-caption {
+      padding: 6px 9px;
+      font-size: 10.5px;
+      line-height: 1.3;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .biome-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .biome-card .biome-body {
+      padding: 10px 12px 12px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(8, 10, 14, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      position: relative;
+      max-width: 1040px;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(18, 20, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 76vh;
+      -o-object-fit: contain;
+         object-fit: contain;
+      display: block;
+      background: #0b0d10;
+    }
+
+    .lightbox-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    /* Floating Liquid Glass Control Dock */
+    .dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      -webkit-backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32), inset 0 1.5px 2px rgba(255, 255, 255, 0.45);
+      max-width: calc(100vw - 24px);
+    }
+
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .dock-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .dock-btn.icon-only {
+      width: 31px;
+      padding: 0;
+    }
+
+    .dock-counter {
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      min-width: 54px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 136px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 8.33%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald-deep), var(--emerald), var(--terracotta));
+      transition: width 300ms ease;
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 12, 16, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: none;
+      flex-direction: column;
+      padding: 28px;
+      overflow-y: auto;
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    .overview-header {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .overview-grid {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .overview-card {
+      text-align: left;
+      background: var(--glass-bg);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 15px;
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .overview-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .overview-card.current {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 1px rgba(230, 150, 116, 0.4);
+    }
+
+    .overview-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--emerald);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .overview-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 5px;
+    }
+
+    .overview-sub {
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      line-height: 1.35;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .slide {
+        padding: 18px 18px 86px;
+        justify-content: flex-start;
+      }
+      .cover-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .grid-5,
+      .grid-asymmetric,
+      .grid-asymmetric-rev,
+      .concept-strip {
+        grid-template-columns: 1fr;
+      }
+      .progress-track {
+        display: none;
+      }
+      .dock-label {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glass,
+      .glass-soft,
+      .concept-thumb,
+      .slide-bg img {
+        transform: none !important;
+        transition: none !important;
+      }
+      .glass::before,
+      .glass-soft::before {
+        animation: none !important;
+      }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+      html, body {
+        width: 100%;
+        height: auto;
+        overflow: visible !important;
+        background: #07140e !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+      .ambient-canvas {
+        position: fixed;
+      }
+      .dock,
+      .overview-modal,
+      .lightbox-modal {
+        display: none !important;
+      }
+      .deck {
+        display: block;
+      }
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        width: 100vw;
+        height: 100vh;
+        page-break-after: always;
+        -moz-column-break-after: page;
+             break-after: page;
+        padding: 20px 32px !important;
+        overflow: hidden !important;
+        background: linear-gradient(145deg, #07140e 0%, #0c2016 55%, #081810 100%) !important;
+      }
+      .slide-bg {
+        position: absolute !important;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        -moz-column-break-after: auto;
+             break-after: auto;
+      }
+      .glass, .glass-soft, .concept-thumb {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(14, 34, 24, 0.88) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="liquid-refract" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ambient Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Presentation Deck -->
+  <main class="deck" id="deck" aria-live="polite">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" data-slide="1" data-title="Operational Turnaround & Living Botanical Masterplan" data-sub="Executive Cover · 40 Vạn Thành, Đà Lạt">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/943779799_960531246990394_6448401095093806885_n-BPDVV3vq.jpg" alt="" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot"></span> 40 Vạn Thành · KDL Vạn Hoa Đà Lạt · ~1,500m</div>
+          <div class="slide-tag">Executive Masterplan Deck · 2026</div>
+        </div>
+
+        <div class="cover-grid">
+          <div>
+            <h1>Operational Turnaround &amp; <em class="em-terra">Living Botanical</em> Masterplan</h1>
+            <p class="lead" style="margin-top: 12px;">
+              Phase 0/1 Field Audit, Commercial Agronomy Standardization &amp; 4-Track Transformation Plan — turning ad-hoc operations into a disciplined, high-margin highland farm and 2,000-pax living destination.
+            </p>
+            <div class="pill-row" style="margin-top: 14px;">
+              <span class="pill emerald">Phase 0–1 Recon &amp; Staff AOR</span>
+              <span class="pill emerald">Baguio-Grade Strawberry SOPs</span>
+              <span class="pill terra">4 Connected Technical Tracks</span>
+              <span class="pill">4-Week Specialist Launch</span>
+            </div>
+          </div>
+
+          <div class="glass">
+            <div class="card-kicker emerald">Executive Briefing</div>
+            <div class="cover-meta" style="margin-top: 8px;">
+              <div class="meta-row">
+                <span>Prepared For</span>
+                <span>Sir Jeff (GM) &amp; Didi (Vision / B2B)</span>
+              </div>
+              <div class="meta-row">
+                <span>Prepared By</span>
+                <span>Alpha Joseph Dupale (AJ)</span>
+              </div>
+              <div class="meta-row">
+                <span>Site Location</span>
+                <span>40 Vạn Thành, Cam Ly, Đà Lạt</span>
+              </div>
+              <div class="meta-row">
+                <span>Scope</span>
+                <span>12+ Staff · 16 Zones · 4 Tracks</span>
+              </div>
+              <div class="meta-row">
+                <span>Core Mandate</span>
+                <span>Stabilize First · Scale Second</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top: 4px;">
+          <div class="glass-soft">
+            <div class="metric-val">16 Zones</div>
+            <div class="metric-label">Park, Agro, 7-House Homestay &amp; F&amp;B</div>
+          </div>
+          <div class="glass-soft">
+            <div class="metric-val">4 Tracks</div>
+            <div class="metric-label">Strawberry, Butterfly, Aquaponics, Biomes</div>
+          </div>
+          <div class="glass-soft">
+            <div class="metric-val">2,000 Pax</div>
+            <div class="metric-label">Peak Bus-Rush &amp; Conservatory Target</div>
+          </div>
+          <div class="glass-soft">
+            <div class="metric-val">4 Weeks</div>
+            <div class="metric-label">ASEAN Specialist Sourcing &amp; Kickoff</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: EXECUTIVE SUMMARY & 3-PILLAR STRATEGY -->
+    <section class="slide" data-slide="2" data-title="Executive Summary & 3-Pillar Strategy" data-sub="Stabilize First, Systematize Core, Elevate Experience">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/943046211_29372535399094188_6736998314162716892_n-JMw_J6Ow.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot emerald"></span> Strategic Framework</div>
+          <div class="slide-tag">02 / 12 · Master Strategy</div>
+        </div>
+        <div>
+          <h2>A Three-Pillar Plan: <em class="em-emerald">Stabilize First</em>, Then Scale</h2>
+          <p class="lead" style="margin-top: 6px;">
+            Before investing in new attractions, we lock down daily accountability, crop consistency, and cold-chain margins—creating a reliable cashflow engine that funds our first-in-Vietnam botanical showcase.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass glass-terra">
+            <div class="card-kicker terra">Pillar 01 · Immediate (Phase 0–1)</div>
+            <div class="card-title">Stabilize Operations &amp; AORs</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.44; margin-bottom: 10px;">
+              Eliminate daily operational friction across the 12+ park and 7-house Homestay crew before peak expansions.
+            </p>
+            <ul class="clean-list terra">
+              <li><strong>Plug-and-Play AORs:</strong> Clear Area of Responsibility per staffer; end "Not My Job" deflection.</li>
+              <li><strong>Chain of Command:</strong> Route tasks through shift leads instead of bypassing to "Mom".</li>
+              <li><strong>Purchasing Discipline:</strong> Reconcile farm purchase sheets against actual stock &amp; logs.</li>
+            </ul>
+          </div>
+
+          <div class="glass glass-emerald">
+            <div class="card-kicker emerald">Pillar 02 · Commercial Engine (Zones 6–7)</div>
+            <div class="card-title">Systematize Agro &amp; Cold-Chain</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.44; margin-bottom: 10px;">
+              Isolate commercial production from tourist traffic to protect yield, sweetness, and B2B reliability.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Baguio-Grade Strawberries:</strong> Certified crowns, EC/pH drip fertigation, zero raw manure.</li>
+              <li><strong>Aquaponics &amp; Microgreens:</strong> Closed-loop greens feeding Zones 14–16 F&amp;B &amp; Saigon B2B.</li>
+              <li><strong>4–8°C Cold-Chain:</strong> Pre-cool within 2h of harvest for the midnight Saigon truck.</li>
+            </ul>
+          </div>
+
+          <div class="glass">
+            <div class="card-kicker">Pillar 03 · Destination Growth (Zones 5, 10, 12)</div>
+            <div class="card-title">Elevate Living Guest Experience</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.44; margin-bottom: 10px;">
+              Pivot from static photo-ops to a cohesive, high-capacity living ecosystem engineered for 2,000 pax.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Zone 5 Butterfly Conservatory:</strong> Climate-buffered 24–30°C heated flight house &amp; tea garden.</li>
+              <li><strong>World Floral Biomes:</strong> MARD-cleared global regions linked directly to butterfly pollinators.</li>
+              <li><strong>Bus-Rush Flow:</strong> Wide, slip-resistant pathways for 09:00–11:30 tour-bus peaks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: BASELINE DIAGNOSIS -->
+    <section class="slide" data-slide="3" data-title="Baseline Diagnosis: Current Gaps" data-sub="Findings from Form 01 (Staff/Ops) & Form 02 (Agronomy)">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/943199748_2628516564316560_4810659883421221707_n-H8rcOVE1.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot"></span> Diagnostic Baseline</div>
+          <div class="slide-tag">03 / 12 · Root-Cause Audit</div>
+        </div>
+        <div>
+          <h2>Why Standardization Must Come <em class="em-terra">Before</em> Expansion</h2>
+          <p class="lead" style="margin-top: 6px;">
+            Our pre-arrival diagnostic flags two linked bottlenecks: informal daily staff habits (Form 01) and ad-hoc crop inputs (Form 02) that directly erode fruit quality, guest impression, and unit margins.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass glass-terra">
+            <div class="card-kicker terra">Form 01 · Staff Routine, AOR &amp; Procurement Gaps</div>
+            <div class="card-title">People &amp; Process Friction</div>
+            <ul class="clean-list terra" style="margin-top: 8px;">
+              <li><strong>Verbal-Only Shifts:</strong> Missing written opening/closing checklists and night-to-morning handover logs across 07:00–17:00 park hours.</li>
+              <li><strong>"Not My Job" Deflection:</strong> Wilted or fallen flowers along the 7-house Homestay and park pathways left uncleaned without assigned AORs.</li>
+              <li><strong>Chain-of-Command Bypasses:</strong> Staff bypassing site supervisors to complain or escalate directly to the Owner ("Mom").</li>
+              <li><strong>Peak vs. Idle Mismatch:</strong> Tour-bus crunch bottlenecks alongside unscheduled off-peak idle hours.</li>
+              <li><strong>Unverified Purchasing:</strong> Farm supply purchase sheets not cross-checked against warehouse inventory or daily application logs.</li>
+            </ul>
+          </div>
+
+          <div class="glass glass-terra">
+            <div class="card-kicker terra">Form 02 · Strawberry &amp; Agronomy Gaps</div>
+            <div class="card-title">Crop &amp; Quality Volatility</div>
+            <ul class="clean-list terra" style="margin-top: 8px;">
+              <li><strong>Uneven Berry Size &amp; Brix:</strong> Sharp spread between largest and smallest ripe berries picked in the same greenhouse on the same morning.</li>
+              <li><strong>Mixed Crown Vigor:</strong> Unverified runners and unculled weak seedlings entering production beds without crown-diameter grading.</li>
+              <li><strong>Raw Horse-Manure Burn Risk:</strong> Uncomposted manure and scoop-guessed feeding causing ammonia root burn and uneven salt pockets.</li>
+              <li><strong>Zero EC / pH Telemetry:</strong> No weather-adjusted drip fertigation logs separating sunny vs. rainy Đà Lạt days.</li>
+              <li><strong>Multi-Channel Cannibalization:</strong> Same beds pulled simultaneously for Pick-Your-Own guests, jam/wine processing, and Saigon B2B orders.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PHASE 0/1 FIELD RECON & TURNAROUND -->
+    <section class="slide" data-slide="4" data-title="Phase 0/1: Field Recon & Turnaround" data-sub="PRA Audit Protocol & Sir Jeff's 5-Point Recon Matrix">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/943216240_1132762189600915_183001761402946598_n-BpwiyJiL.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot emerald"></span> Phase 0–1 Execution</div>
+          <div class="slide-tag">04 / 12 · Field Audit &amp; AORs</div>
+        </div>
+        <div>
+          <h2>Phase 0/1: <em class="em-emerald">PRA Field Audit</em> &amp; Immediate Turnaround</h2>
+          <p class="lead" style="margin-top: 6px;">
+            Non-disruptive Participatory (PRA) observation paired with Sir Jeff's 3-day photo/video walk-through gives us a verified baseline before AJ lands in Đà Lạt.
+          </p>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="glass">
+            <div class="card-kicker emerald">Sir Jeff's 5-Point Recon Matrix</div>
+            <table class="matrix" style="margin-top: 4px;">
+              <thead>
+                <tr>
+                  <th>Recon Target</th>
+                  <th>What We Capture &amp; Verify</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Strawberry Greenhouses</strong></td>
+                  <td>Wide interior video pan (beds, troughs, roof/vents) + close-up substrate &amp; largest vs. smallest berry photo.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Fertigation &amp; Storage</strong></td>
+                  <td>Water tanks, drip emitters, fertilizer bags, horse-manure staging piles, and any posted EC/pH logs or meters.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Flowers &amp; Homestay</strong></td>
+                  <td>Flower production beds, neglected park sections, and the 7-house Homestay pathways for floral refresh planning.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Packing &amp; Cold-Chain</strong></td>
+                  <td>Sorting tables, clamshell boxes, and pre-cool staging for lettuce/Lollo Rosso &amp; berries before the midnight Saigon truck.</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Staff &amp; Costing Sheet</strong></td>
+                  <td>AM/PM shift flow impression + recent farm purchase/input costing sheets for baseline unit economics.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="glass glass-emerald">
+              <div class="card-kicker emerald">PRA Field Protocol</div>
+              <ul class="clean-list">
+                <li><strong>Stay Conversational:</strong> Frame questions around easing workload so crew reveal real habits—not a staged show.</li>
+                <li><strong>Verify Words with Reality:</strong> Pair every verbal answer with a physical check of logs, pathways, and storage.</li>
+                <li><strong>Observe First, Fix Next:</strong> Log ownership vs. deflection quietly; deploy plug-and-play AORs upon arrival.</li>
+              </ul>
+            </div>
+
+            <div class="glass-soft">
+              <div class="card-kicker terra">Phase 1 Immediate Deliverables</div>
+              <ul class="clean-list terra">
+                <li><strong>12+ Staff AOR Matrix:</strong> Named owner per zone, shift window, and homestay floral refresh route.</li>
+                <li><strong>Written Checklists:</strong> 07:00 opening, midday bus-rush reset, and 17:00 closing handover logs.</li>
+                <li><strong>Bed-by-Bed Brix &amp; Costing Baseline:</strong> Ready for Phase 2 standardization.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 16-ZONE SITE MASTERPLAN -->
+    <section class="slide" data-slide="5" data-title="16-Zone Site Masterplan" data-sub="Commercial Isolation vs. Guest Experience Flow">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/943326929_1460226169051887_6960936415638979584_n-CeIdym0d.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot emerald"></span> Spatial Architecture</div>
+          <div class="slide-tag">05 / 12 · 16-Zone Masterplan</div>
+        </div>
+        <div>
+          <h2>16-Zone Architecture: <em class="em-emerald">Isolate Commercial Ops</em>, Unify Guest Flow</h2>
+          <p class="lead" style="margin-top: 4px;">
+            Separating commercial production (Zones 6–7) from high-volume visitor attractions (Zones 5, 10, 12) and F&amp;B outlets (Zones 13–16) prevents crop cannibalization while closing the farm-to-table loop.
+          </p>
+        </div>
+
+        <div class="grid-asymmetric-rev" style="align-items: stretch;">
+          <button type="button" class="concept-thumb" data-lightbox-title="40 Vạn Thành · 16-Zone Property Masterplan Map" style="height: 100%;">
+            <div class="concept-img-wrap" style="height: 100%; min-height: 165px;">
+              <img src="/dalat-farm-call/assets/FarmMap-B4f87OAE.webp" alt="40 Vạn Thành 16-Zone Masterplan Map" loading="lazy" />
+              <span class="zoom-badge">Enlarge Map</span>
+            </div>
+            <div class="concept-caption">40 Vạn Thành · 16-Zone Site Map (Click to Enlarge)</div>
+          </button>
+
+          <div class="glass" style="padding: 12px 14px; display: flex; flex-direction: column; justify-content: center;">
+            <div class="card-kicker emerald" style="margin-bottom: 6px;">Operational &amp; Guest Flow Loop</div>
+            <svg viewBox="0 0 760 128" width="100%" height="auto" role="img" aria-label="16-Zone Operational & Guest Flow Diagram">
+              <defs>
+                <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2e9e6c" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#174d35" stop-opacity="0.22"/>
+                </linearGradient>
+                <linearGradient id="gTerra" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#b85d3b" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#69311d" stop-opacity="0.22"/>
+                </linearGradient>
+                <marker id="arrowE" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L6,3.5 L0,6 Z" fill="#7ee2b4"/>
+                </marker>
+                <marker id="arrowT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L6,3.5 L0,6 Z" fill="#e69674"/>
+                </marker>
+              </defs>
+              <rect x="4" y="10" width="170" height="108" rx="12" fill="url(#gEmerald)" stroke="#7ee2b4" stroke-opacity="0.45" stroke-width="1.2"/>
+              <text x="14" y="31" fill="#7ee2b4" font-size="9.5" font-weight="700" font-family="Verdana">ZONE 6 · AGRO</text>
+              <text x="14" y="52" fill="#f5f2eb" font-size="11.5" font-weight="700" font-family="Century Gothic, Verdana">4 Berry Cultivars</text>
+              <text x="14" y="72" fill="#d4ded7" font-size="10" font-family="Verdana">Aquaponics &amp; Greens</text>
+              <text x="14" y="92" fill="#a8bab0" font-size="9.5" font-family="Verdana">Isolated Production</text>
+
+              <line x1="176" y1="64" x2="196" y2="64" stroke="#7ee2b4" stroke-width="1.8" marker-end="url(#arrowE)"/>
+
+              <rect x="200" y="10" width="170" height="108" rx="12" fill="url(#gEmerald)" stroke="#7ee2b4" stroke-opacity="0.45" stroke-width="1.2"/>
+              <text x="210" y="31" fill="#7ee2b4" font-size="9.5" font-weight="700" font-family="Verdana">ZONE 7 · COLD-CHAIN</text>
+              <text x="210" y="52" fill="#f5f2eb" font-size="11.5" font-weight="700" font-family="Century Gothic, Verdana">Grade A / B / C</text>
+              <text x="210" y="72" fill="#d4ded7" font-size="10" font-family="Verdana">Pre-Cool 4–8°C (&lt;2h)</text>
+              <text x="210" y="92" fill="#a8bab0" font-size="9.5" font-family="Verdana">Midnight Saigon Truck</text>
+
+              <line x1="372" y1="64" x2="392" y2="64" stroke="#e69674" stroke-width="1.8" marker-end="url(#arrowT)"/>
+
+              <rect x="396" y="10" width="175" height="108" rx="12" fill="url(#gTerra)" stroke="#e69674" stroke-opacity="0.5" stroke-width="1.2"/>
+              <text x="406" y="31" fill="#e69674" font-size="9.5" font-weight="700" font-family="Verdana">ZONES 13–16 · F&amp;B</text>
+              <text x="406" y="52" fill="#f5f2eb" font-size="11.5" font-weight="700" font-family="Century Gothic, Verdana">San Hô Đỏ &amp; Café</text>
+              <text x="406" y="72" fill="#d4ded7" font-size="10" font-family="Verdana">Homegrown Jam/Wine</text>
+              <text x="406" y="92" fill="#a8bab0" font-size="9.5" font-family="Verdana">Edible Flowers &amp; Greens</text>
+
+              <line x1="573" y1="64" x2="593" y2="64" stroke="#e69674" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowT)"/>
+
+              <rect x="597" y="10" width="158" height="108" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+              <text x="607" y="31" fill="#f5f2eb" font-size="9.5" font-weight="700" font-family="Verdana">ZONES 5, 10, 12</text>
+              <text x="607" y="52" fill="#f5f2eb" font-size="11.5" font-weight="700" font-family="Century Gothic, Verdana">Butterfly + Biomes</text>
+              <text x="607" y="72" fill="#d4ded7" font-size="10" font-family="Verdana">2,000-Pax Pathways</text>
+              <text x="607" y="92" fill="#a8bab0" font-size="9.5" font-family="Verdana">7-House Homestay</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-5">
+          <div class="glass-soft">
+            <div class="card-kicker emerald">Zone 6</div>
+            <div class="card-title-sm">Commercial Agro</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.36;">4 strawberry cultivars, drip fertigation, closed-loop aquaponics &amp; microgreens.</p>
+          </div>
+          <div class="glass-soft">
+            <div class="card-kicker emerald">Zone 7</div>
+            <div class="card-title-sm">Packing &amp; Cold-Chain</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.36;">Adjacent to Zone 6; 4–8°C pre-cooling within 2h for midnight Saigon dispatch.</p>
+          </div>
+          <div class="glass-soft">
+            <div class="card-kicker terra">Zone 5</div>
+            <div class="card-title-sm">Butterfly Conservatory</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.36;">Indoor Flower Garden retrofit into 2,000-pax heated flight house &amp; tea garden.</p>
+          </div>
+          <div class="glass-soft">
+            <div class="card-kicker">Zones 10 &amp; 12</div>
+            <div class="card-title-sm">World Floral Biomes</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.36;">Connected global botanical regions with custom substrates &amp; pollinator links.</p>
+          </div>
+          <div class="glass-soft">
+            <div class="card-kicker terra">Zones 13–16</div>
+            <div class="card-title-sm">Retail &amp; F&amp;B Loop</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.36;">San Hô Đỏ Restaurant, café, fastfood &amp; retail selling homegrown berry goods.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TRACK 1 - STRAWBERRIES -->
+    <section class="slide" data-slide="6" data-title="Track 1: Highland Strawberry Production" data-sub="Zones 6 & 7 · Baguio/La Trinidad Standardization">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/943635245_2227863447795134_5251044050382940985_n-CCLhK_sc.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot emerald"></span> Track 01 · Zones 6 &amp; 7</div>
+          <div class="slide-tag">06 / 12 · Commercial Agronomy</div>
+        </div>
+        <div>
+          <h2>Track 1: <em class="em-emerald">Systematic Highland Strawberry</em> Production</h2>
+          <p class="lead" style="margin-top: 4px;">
+            Bringing Baguio/La Trinidad commercial discipline to Đà Lạt—converting ad-hoc beds into calibrated, high-Brix production across 4 cultivars.
+          </p>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="glass" style="padding: 14px 16px;">
+            <div class="card-kicker emerald">Agronomic Standardization Matrix</div>
+            <table class="matrix" style="margin-top: 4px;">
+              <thead>
+                <tr>
+                  <th>Control Point</th>
+                  <th>Current Ad-Hoc</th>
+                  <th>Target SOP Standard</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Planting Material</strong></td>
+                  <td class="badge-before">Mixed crowns, unculled runners</td>
+                  <td class="badge-after">Certified runners, &ge;8–10mm crown</td>
+                </tr>
+                <tr>
+                  <td><strong>Substrate &amp; Manure</strong></td>
+                  <td class="badge-before">Raw horse manure (burn risk)</td>
+                  <td class="badge-after">Flushed coco-peat; zero raw manure</td>
+                </tr>
+                <tr>
+                  <td><strong>Fertigation</strong></td>
+                  <td class="badge-before">Scoop-guessed feeding</td>
+                  <td class="badge-after">Drip EC 1.2–1.8, pH 5.5–6.2</td>
+                </tr>
+                <tr>
+                  <td><strong>Canopy &amp; Truss</strong></td>
+                  <td class="badge-before">Unthinned, uneven berry size</td>
+                  <td class="badge-after">Thin to 5–7 berries/truss</td>
+                </tr>
+                <tr>
+                  <td><strong>Harvest Cycle</strong></td>
+                  <td class="badge-before">Irregular, warm holding</td>
+                  <td class="badge-after">2-day cycle; 4–8°C within 2h</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="glass glass-emerald" style="padding: 12px 14px;">
+              <div class="card-kicker emerald">Grade A · Saigon B2B Clamshells</div>
+              <div class="card-title-sm">&gt;20g · &ge;9–11% Brix Sweetness</div>
+              <p style="font-size: 0.74rem; color: var(--text-muted); line-height: 1.38;">
+                Sorted in Zone 7, pre-cooled to 4–8°C within 2h of morning harvest for the midnight Saigon truck.
+              </p>
+            </div>
+            <div class="glass-soft" style="padding: 11px 14px;">
+              <div class="card-kicker">Grade B · Park PYO &amp; Retail</div>
+              <div class="card-title-sm">12–20g · Fresh Park Experience</div>
+              <p style="font-size: 0.74rem; color: var(--text-muted); line-height: 1.38;">
+                Dedicated Pick-Your-Own &amp; retail punnets without disrupting Grade A commercial blocks.
+              </p>
+            </div>
+            <div class="glass glass-terra" style="padding: 11px 14px;">
+              <div class="card-kicker terra">Grade C · Value-Added F&amp;B</div>
+              <div class="card-title-sm">100% Homegrown Processing</div>
+              <p style="font-size: 0.74rem; color: var(--text-muted); line-height: 1.38;">
+                Zero waste: house strawberry jam, fruit wine, syrups, and snacks for Zones 13–16.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-strip">
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 1 · Indoor Greenhouse Production Overview">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/track1-indoor-overview-DASTMUqk.webp" alt="Indoor strawberry greenhouse overview" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">Indoor Greenhouse Overview</div>
+          </button>
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 1 · Vertical Trough & Elevated Substrate System">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/track1-vertical-apHk6mt4.webp" alt="Vertical strawberry production" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">Elevated &amp; Vertical Troughs</div>
+          </button>
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 1 · Protected High-Tunnel Production">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/track1-tunnel-CRWdol5K.webp" alt="Strawberry high tunnel" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">High-Tunnel Protection</div>
+          </button>
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 1 · Raised Bed & Mulch Calibration">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/track1-plastic-mulch-CPOP6aM7.webp" alt="Strawberry plastic mulch beds" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">Raised Bed &amp; Mulch Rows</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: TRACK 2 - BUTTERFLY CONSERVATORY -->
+    <section class="slide" data-slide="7" data-title="Track 2: Butterfly Conservatory & Tea Garden" data-sub="Zone 5 Retrofit · 2,000-Pax Heated Flight House">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/943823019_2270701057163565_2107980141784764130_n-ChEoVFdk.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot"></span> Track 02 · Zone 5</div>
+          <div class="slide-tag">07 / 12 · Ecology &amp; Climate</div>
+        </div>
+        <div>
+          <h2>Track 2: <em class="em-terra">Butterfly Conservatory</em> &amp; Tea Garden (Zone 5)</h2>
+          <p class="lead" style="margin-top: 4px;">
+            Retrofitting Zone 5 (Indoor Flower Garden) into a 2,000-pax living butterfly experience—solving Đà Lạt's cool mornings and neighboring pesticide drift.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass glass-terra" style="padding: 14px 16px;">
+            <div class="card-kicker terra">1,500m Climate Engineering</div>
+            <div class="card-title">Heated Flight House Only</div>
+            <ul class="clean-list terra" style="margin-top: 6px;">
+              <li><strong>Ambient vs. Target:</strong> Đà Lạt averages 14–23°C (11°C Jan lows). Flight house holds <strong>24–30°C &amp; 70–85% RH</strong>.</li>
+              <li><strong>Thermal Mass:</strong> Passive solar glass/polycarbonate + rock walls, water tanks &amp; waterfall to hold overnight heat.</li>
+              <li><strong>Active Safeguards:</strong> Backup heating &amp; misting for cold nights; roof vents + double-door airlocks.</li>
+            </ul>
+          </div>
+
+          <div class="glass glass-emerald" style="padding: 14px 16px;">
+            <div class="card-kicker emerald">3 Connected Sub-Zones</div>
+            <div class="card-title">Spatial &amp; Botanical Design</div>
+            <ul class="clean-list" style="margin-top: 6px;">
+              <li><strong>1. Heated Flight Area:</strong> 24–30°C living canopy with slip-resistant 2,000-pax pathways &amp; fruit feeders.</li>
+              <li><strong>2. Propagation &amp; Emergence:</strong> Host plant nursery, caterpillar rearing, and emergence cage corner.</li>
+              <li><strong>3. Tea Party Garden:</strong> Ambient outdoor tea service framed by lantana, pentas, ixora &amp; zinnia.</li>
+            </ul>
+          </div>
+
+          <div class="glass" style="padding: 14px 16px;">
+            <div class="card-kicker">Biosecurity &amp; Compliance</div>
+            <div class="card-title">Drift Protection &amp; Sourcing</div>
+            <ul class="clean-list" style="margin-top: 6px;">
+              <li><strong>Pesticide-Drift Barrier:</strong> Fine anti-insect netting &amp; vegetative buffer from neighboring Vạn Thành farms.</li>
+              <li><strong>Organic Nursery Protocol:</strong> Zero-residue host (citrus, curry leaf, passionflower) &amp; nectar rotation.</li>
+              <li><strong>Licensed Species Only:</strong> Native Vietnamese or permitted breeders—pending Zone 5 microclimate log.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="concept-strip">
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 2 · Heated Butterfly Conservatory Glasshouse (24–30°C)">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/track2-glasshouse-BZoZp1Pl.webp" alt="Butterfly conservatory glasshouse" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">Heated Flight Glasshouse</div>
+          </button>
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 2 · Host Plant Nursery & Emergence Room">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/track2-propagation-Cm_hc1G5.webp" alt="Butterfly propagation and emergence" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">Propagation &amp; Emergence</div>
+          </button>
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 2 · Botanical Tea Garden Seating">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/track2-tea-party-nAFa7cKk.webp" alt="Tea party garden area" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">Tea Party Garden</div>
+          </button>
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 2 · Conservatory & Tea Garden Site Overview">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/track2-overview-BgqqjUOS.webp" alt="Butterfly conservatory overview" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">Conservatory Site Overview</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: TRACK 3 - AQUAPONICS & MICROGREENS -->
+    <section class="slide" data-slide="8" data-title="Track 3: Aquaponics & Microgreens" data-sub="Zone 6 Greenhouse -> Zones 14–16 F&B & Saigon B2B">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/944212851_1471645015074436_7956935504012469546_n-Ci889LDX.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot emerald"></span> Track 03 · Zone 6 &rarr; Zones 14–16</div>
+          <div class="slide-tag">08 / 12 · Closed-Loop Systems</div>
+        </div>
+        <div>
+          <h2>Track 3: <em class="em-emerald">Aquaponics &amp; Microgreens</em> Greenhouse</h2>
+          <p class="lead" style="margin-top: 4px;">
+            Commissioning food-safe microgreens and closed-loop fish-and-greens production alongside existing gourds and Lollo Rosso—feeding on-site dining and Saigon B2B.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass glass-emerald">
+            <div class="card-kicker emerald">System Architecture &amp; Food Safety</div>
+            <div class="card-title">Closed-Loop Production Core</div>
+            <ul class="clean-list" style="margin-top: 8px;">
+              <li><strong>Integrated Greenhouse:</strong> Closed-loop aquaponics beds paired with existing gourds and high-turn Lollo Rosso leafy greens.</li>
+              <li><strong>Food-Safe Microgreens SOPs:</strong> Food-grade propagation trays, untreated specialty seeds, and strict sanitation wash protocols.</li>
+              <li><strong>Cool-Tolerant Aquaculture:</strong> Bio-filtration media and highland-adapted fish fingerling sourcing calibrated to Đà Lạt water temps.</li>
+              <li><strong>Power &amp; Aeration Safeguards:</strong> Backup aeration and power redundancy protecting fish stock against highland grid fluctuations.</li>
+            </ul>
+          </div>
+
+          <div class="glass">
+            <div class="card-kicker terra">Commercial Offtake Loop</div>
+            <div class="card-title">Direct Farm-to-Table &amp; B2B</div>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+              <div class="glass-soft">
+                <div class="card-title-sm" style="color: var(--terracotta);">Zones 14–16 On-Site F&amp;B</div>
+                <p style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.38;">
+                  Daily harvest of living microgreens, aquaponic salad greens, and edible garnishes straight to San Hô Đỏ Restaurant, café, and fastfood.
+                </p>
+              </div>
+              <div class="glass-soft">
+                <div class="card-title-sm" style="color: var(--emerald);">Saigon B2B Cold-Chain</div>
+                <p style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.38;">
+                  High-margin specialty greens and Lollo Rosso packed alongside Grade A strawberries in Zone 7 for the midnight Saigon truck.
+                </p>
+              </div>
+              <div class="glass-soft">
+                <div class="card-title-sm">Local Crew Training</div>
+                <p style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.38;">
+                  Hands-on water-quality testing, seeding cadence, and harvest sanitation SOPs transferred to permanent Zone 6 staff.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-strip cols-2">
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 3 · Controlled-Environment Microgreens & Rack Module">
+            <div class="concept-img-wrap" style="aspect-ratio: 21 / 8;">
+              <img src="/dalat-farm-call/assets/track1-container-C60HcAK1.webp" alt="Controlled indoor microgreens module" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">Controlled-Environment Microgreens Module</div>
+          </button>
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 3 · Zone 6 Greenhouse Integration Layout">
+            <div class="concept-img-wrap" style="aspect-ratio: 21 / 8;">
+              <img src="/dalat-farm-call/assets/track1-indoor-overview-DASTMUqk.webp" alt="Zone 6 greenhouse integration" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="concept-caption">Zone 6 Greenhouse Integration</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: TRACK 4 - FLOWERS AROUND THE WORLD -->
+    <section class="slide" data-slide="9" data-title="Track 4: Flowers Around the World" data-sub="Zones 5, 10 & 12 · Global Biomes & 2,000-Pax Flow">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/944412327_1677283817198474_7929084019721771690_n-CxU7r6WT.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot"></span> Track 04 · Zones 5, 10 &amp; 12</div>
+          <div class="slide-tag">09 / 12 · Global Botanical Biomes</div>
+        </div>
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+          <div>
+            <h2>Track 4: <em class="em-terra">"Flowers Around the World"</em> Biome Showcase</h2>
+            <p class="lead" style="margin-top: 4px;">
+              Pivoting from standard Đà Lạt hydrangeas into connected living regional biomes—engineered for 2,000-pax tour-bus rushes.
+            </p>
+          </div>
+          <button type="button" class="concept-thumb" data-lightbox-title="Track 4 · Flowers Around the World Master Overview" style="width: 190px; flex-shrink: 0;">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/flowers-overview-Ct655lhH.webp" alt="Flowers Around the World overview" loading="lazy" />
+              <span class="zoom-badge">Overview</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="grid-5">
+          <button type="button" class="concept-thumb biome-card" data-lightbox-title="Biome 01 · Europe (Tulip & Rose Parterre)">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/flowers-europe-DXMOB7YP.webp" alt="Europe floral biome" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="biome-body">
+              <div class="card-kicker emerald">Biome 01</div>
+              <div class="card-title-sm">Europe</div>
+              <p style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.34;">Tulip &amp; rose parterre beds with seasonal bulb rotation.</p>
+            </div>
+          </button>
+
+          <button type="button" class="concept-thumb biome-card" data-lightbox-title="Biome 02 · Japan (Sakura, Hydrangea & Azalea)">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/flowers-japan-D6sMDJKS.webp" alt="Japan floral biome" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="biome-body">
+              <div class="card-kicker emerald">Biome 02</div>
+              <div class="card-title-sm">Japan</div>
+              <p style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.34;">Cherry blossom path, hydrangea &amp; stone water features.</p>
+            </div>
+          </button>
+
+          <button type="button" class="concept-thumb biome-card" data-lightbox-title="Biome 03 · Mediterranean (Lavender & Dry-Garden Herbs)">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/flowers-mediterranean-DASNzGst.webp" alt="Mediterranean floral biome" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="biome-body">
+              <div class="card-kicker terra">Biome 03</div>
+              <div class="card-title-sm">Mediterranean</div>
+              <p style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.34;">Lavender fields, herb borders &amp; terracotta stone walls.</p>
+            </div>
+          </button>
+
+          <button type="button" class="concept-thumb biome-card" data-lightbox-title="Biome 04 · Southeast Asia (Orchids & Lotus Pond)">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/flowers-southeast-asia-CsG9UIjo.webp" alt="Southeast Asia floral biome" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="biome-body">
+              <div class="card-kicker emerald">Biome 04</div>
+              <div class="card-title-sm">Southeast Asia</div>
+              <p style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.34;">Orchids, lotus pond &amp; tropical flowering shrubs.</p>
+            </div>
+          </button>
+
+          <button type="button" class="concept-thumb biome-card" data-lightbox-title="Biome 05 · The Americas (Dahlias, Sunflowers & Marigolds)">
+            <div class="concept-img-wrap">
+              <img src="/dalat-farm-call/assets/flowers-americas-CNCj2GfX.webp" alt="The Americas floral biome" loading="lazy" />
+              <span class="zoom-badge">View</span>
+            </div>
+            <div class="biome-body">
+              <div class="card-kicker terra">Biome 05</div>
+              <div class="card-title-sm">The Americas</div>
+              <p style="font-size: 0.71rem; color: var(--text-muted); line-height: 1.34;">Andean dahlias, sunflowers &amp; marigolds in meadow beds.</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass" style="padding: 13px 16px;">
+            <div class="card-kicker emerald">MARD Compliance &amp; Horticulture</div>
+            <ul class="clean-list">
+              <li><strong>Legal Import Clearance:</strong> Vietnam MARD permits &amp; phytosanitary certificates via licensed Lâm Đồng/HCMC labs.</li>
+              <li><strong>Custom Substrates &amp; Pollinators:</strong> Region-specific soils, zero invasive species, feeding Zone 5 butterflies &amp; San Hô Đỏ.</li>
+            </ul>
+          </div>
+          <div class="glass glass-terra" style="padding: 13px 16px;">
+            <div class="card-kicker terra">2,000-Pax Guest Flow Engineering</div>
+            <ul class="clean-list terra">
+              <li><strong>09:00–11:30 Bus-Rush Capacity:</strong> Wide, slip-resistant pathways moving tour groups smoothly without trampling beds.</li>
+              <li><strong>Bilingual Wayfinding:</strong> World-map welcome plaza &amp; durable Vietnamese/English signage built for highland weather.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: SPECIALIST TEAM & OPEN-SOURCING -->
+    <section class="slide" data-slide="10" data-title="Specialist Team & Open-Sourcing" data-sub="5 Priority Roles · Practical Builders Across Vietnam, PH & ASEAN">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/944426259_1677397214092515_7315352381324690013_n-CYN3wWWn.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot emerald"></span> Talent &amp; Execution</div>
+          <div class="slide-tag">10 / 12 · 5 Specialist Briefs</div>
+        </div>
+        <div>
+          <h2>5 Specialist Briefs: <em class="em-emerald">Practical Builders</em> Over Resumes</h2>
+          <p class="lead" style="margin-top: 6px;">
+            Open to hands-on experts across Vietnam, the Philippines, and ASEAN—selecting for workable ideas, supplier networks, and willingness to execute on the ground.
+          </p>
+        </div>
+
+        <div class="grid-5">
+          <div class="glass glass-emerald" style="padding: 14px;">
+            <div class="card-kicker emerald">Role 01 · Zones 6–7</div>
+            <div class="card-title-sm">Highland Strawberry Agronomist</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.38;">Crown grading (&ge;8–10mm), EC/pH fertigation SOPs, truss thinning &amp; 4–8°C cold-chain.</p>
+            <div class="pill-row"><span class="pill emerald">Consultant / Retainer</span></div>
+          </div>
+
+          <div class="glass glass-terra" style="padding: 14px;">
+            <div class="card-kicker terra">Role 02 · Zone 5</div>
+            <div class="card-title-sm">Butterfly Conservatory Specialist</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.38;">Heated 2,000-pax enclosure, airlocks, drift isolation, licensed pupae &amp; host nurseries.</p>
+            <div class="pill-row"><span class="pill terra">Project + Supplier</span></div>
+          </div>
+
+          <div class="glass glass-emerald" style="padding: 14px;">
+            <div class="card-kicker emerald">Role 03 · Zone 6</div>
+            <div class="card-title-sm">Aquaponics &amp; Microgreens Lead</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.38;">Closed-loop fish/greens, food-safe microgreens, backup aeration &amp; staff training.</p>
+            <div class="pill-row"><span class="pill emerald">Setup &amp; Training</span></div>
+          </div>
+
+          <div class="glass" style="padding: 14px;">
+            <div class="card-kicker">Role 04 · Zones 5/10/12</div>
+            <div class="card-title-sm">Global Floriculture / Import Curator</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.38;">World biome species selection, MARD import permits, phytosanitary &amp; custom soils.</p>
+            <div class="pill-row"><span class="pill">Advisory + Sourcing</span></div>
+          </div>
+
+          <div class="glass" style="padding: 14px;">
+            <div class="card-kicker terra">Role 05 · Park-Wide</div>
+            <div class="card-title-sm">Experiential Agritourism Designer</div>
+            <p style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.38;">2,000-pax bus-rush pathways, living-ecosystem journey &amp; bilingual wayfinding.</p>
+            <div class="pill-row"><span class="pill terra">Concept / Landscape</span></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-soft">
+            <div class="card-kicker emerald">LinkedIn · Senior Consultants</div>
+            <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">Highland agronomists (Baguio, Thailand, Malaysia, NL), MARD regulatory pros &amp; landscape architects.</p>
+          </div>
+          <div class="glass-soft">
+            <div class="card-kicker">Facebook · Hands-On Technicians</div>
+            <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">Đà Lạt/Lâm Đồng greenhouse groups, PH highland growers, Vietnamese butterfly breeders &amp; aquaponics builders.</p>
+          </div>
+          <div class="glass-soft">
+            <div class="card-kicker terra">Instagram · Botanical Curators</div>
+            <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">Rare-flower growers, microgreens urban farmers &amp; creative botanical builders with proven execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 4-WEEK SOURCING ROADMAP -->
+    <section class="slide" data-slide="11" data-title="4-Week Sourcing & Execution Roadmap" data-sub="From SOW Positioning to Phase 2 Technical Kickoff">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/944451527_2059393574728766_260791468838093914_n-DWJHb3T-.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot"></span> Execution Timeline</div>
+          <div class="slide-tag">11 / 12 · 4-Week Sprint</div>
+        </div>
+        <div>
+          <h2>4-Week <em class="em-terra">Open-Sourcing</em> &amp; Onboarding Roadmap</h2>
+          <p class="lead" style="margin-top: 6px;">
+            A structured 28-day sprint running parallel to Phase 1 farm stabilization—moving from 1-page SOWs to contracted specialists ready for Phase 2.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="glass">
+            <div class="card-kicker emerald">Week 1 · Prep &amp; Positioning</div>
+            <div class="card-title">Scope &amp; Tracker</div>
+            <ul class="clean-list" style="margin-top: 6px;">
+              <li>Finalize 1-page SOW for each of the 5 specialist roles.</li>
+              <li>Launch collaborator tracker (Role, Channel, Logistics Angle, Status).</li>
+              <li>Prepare tailored outreach briefs &amp; 1-page project NDA.</li>
+            </ul>
+            <div class="glass-soft" style="margin-top: 10px; padding: 9px 11px;">
+              <div style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--emerald); font-weight: 700;">Week 1 KPI</div>
+              <div style="font-size: 0.73rem; color: var(--text-main); margin-top: 2px;">5 SOWs live; tracker active; 30+ target groups mapped.</div>
+            </div>
+          </div>
+
+          <div class="glass">
+            <div class="card-kicker emerald">Week 2 · Active Sourcing</div>
+            <div class="card-title">Direct Outreach</div>
+            <ul class="clean-list" style="margin-top: 6px;">
+              <li>Daily quotas: 10 LinkedIn, 10 Facebook DMs, 10 Instagram DMs.</li>
+              <li>Target curious builders &amp; connectors—not just job-board ads.</li>
+              <li>Build an active pool of 8–10 qualified prospects per role.</li>
+            </ul>
+            <div class="glass-soft" style="margin-top: 10px; padding: 9px 11px;">
+              <div style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--emerald); font-weight: 700;">Week 2 KPI</div>
+              <div style="font-size: 0.73rem; color: var(--text-main); margin-top: 2px;">150+ outreach touches; 40–50 total prospects logged.</div>
+            </div>
+          </div>
+
+          <div class="glass">
+            <div class="card-kicker terra">Week 3 · Discovery Calls</div>
+            <div class="card-title">Stress-Test Ideas</div>
+            <ul class="clean-list terra" style="margin-top: 6px;">
+              <li>Evaluate practical ideas &amp; supplier/logistics mobilization.</li>
+              <li>Run 20-minute discovery calls to test field feasibility.</li>
+              <li>Shortlist 2–3 committed collaborators per role.</li>
+            </ul>
+            <div class="glass-soft" style="margin-top: 10px; padding: 9px 11px;">
+              <div style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--terracotta); font-weight: 700;">Week 3 KPI</div>
+              <div style="font-size: 0.73rem; color: var(--text-main); margin-top: 2px;">15–20 discovery calls; 2–3 finalists per role.</div>
+            </div>
+          </div>
+
+          <div class="glass glass-terra">
+            <div class="card-kicker terra">Week 4 · Sign-Off</div>
+            <div class="card-title">Contract &amp; Kickoff</div>
+            <ul class="clean-list terra" style="margin-top: 6px;">
+              <li>Collect formal proposals (project fee, retainer, or site-visit rate).</li>
+              <li>Present finalist shortlist &amp; action plans to Sir Jeff &amp; Didi.</li>
+              <li>Lock contracts &amp; schedule Đà Lạt kickoffs / remote SOPs.</li>
+            </ul>
+            <div class="glass-soft" style="margin-top: 10px; padding: 9px 11px;">
+              <div style="font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--terracotta); font-weight: 700;">Week 4 KPI</div>
+              <div style="font-size: 0.73rem; color: var(--text-main); margin-top: 2px;">5 specialists contracted; Phase 2 kickoff scheduled.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: NEXT STEPS & DECISIONS REQUESTED -->
+    <section class="slide" data-slide="12" data-title="Immediate Next Steps & Sign-Off" data-sub="Decisions Requested from Sir Jeff (GM) & Didi">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="/dalat-farm-call/assets/944451528_2187539345176056_1284822435941704861_n-DsEhvSth.jpg" alt="" loading="lazy" />
+        <div class="slide-bg-scrim"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="slide-top">
+          <div class="eyebrow"><span class="dot emerald"></span> Alignment &amp; Action</div>
+          <div class="slide-tag">12 / 12 · Immediate Next Steps</div>
+        </div>
+        <div>
+          <h2>Decisions Requested to <em class="em-emerald">Launch Phase 1</em></h2>
+          <p class="lead" style="margin-top: 6px;">
+            Three immediate approvals from Sir Jeff and Didi will unlock on-site turnaround and kick off specialist sourcing this week.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass glass-emerald">
+            <div class="card-kicker emerald">Decision 01 · Immediate</div>
+            <div class="card-title">Approve Phase 0/1 Recon &amp; PRA Audit</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.46; margin-top: 8px;">
+              Review Sir Jeff's 3-day Đà Lạt walk-through photos/clips and authorize AJ's on-site PRA audit (Forms 01 &amp; 02) to deploy plug-and-play staff AORs and written shift checklists.
+            </p>
+          </div>
+
+          <div class="glass glass-terra">
+            <div class="card-kicker terra">Decision 02 · This Week</div>
+            <div class="card-title">Green-Light 4-Week Specialist Sourcing</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.46; margin-top: 8px;">
+              Approve the 5 specialist SOWs and NDA brief so Week 1–2 outreach can begin immediately, targeting a curated finalist shortlist for Sir Jeff &amp; Didi sign-off in Week 4.
+            </p>
+          </div>
+
+          <div class="glass">
+            <div class="card-kicker">Decision 03 · Site Zoning</div>
+            <div class="card-title">Confirm Zone 6/7 Isolation &amp; Zone 5 Baseline</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.46; margin-top: 8px;">
+              Confirm commercial isolation of Zone 6/7 from Pick-Your-Own traffic and authorize baseline temperature/RH logging inside Zone 5 ahead of butterfly conservatory engineering.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px;">
+          <div>
+            <div style="font-family: var(--font-display); font-size: 1.18rem; font-weight: 700;">40 Vạn Thành · KDL Vạn Hoa Đà Lạt</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">
+              Presented by <strong style="color: var(--text-main);">Alpha Joseph Dupale (AJ)</strong> for <strong style="color: var(--text-main);">Sir Jeff (GM)</strong> &amp; <strong style="color: var(--text-main);">Didi</strong>
+            </div>
+          </div>
+          <div class="pill-row" style="margin-top: 0;">
+            <span class="pill emerald">Keys: &larr; / &rarr; or Space</span>
+            <span class="pill">Press G for Slide Grid</span>
+            <span class="pill terra">Print / Save as PDF Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Frosted Glass Navigation Dock -->
+  <nav class="dock" aria-label="Presentation Controls">
+    <button type="button" class="dock-btn icon-only" id="btnPrev" title="Previous Slide (Left Arrow)" aria-label="Previous Slide">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+    </button>
+
+    <div class="dock-counter" id="slideCounter">01 / 12</div>
+
+    <div class="progress-track" id="progressTrack" title="Click to jump to slide">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <button type="button" class="dock-btn icon-only" id="btnNext" title="Next Slide (Right Arrow / Space)" aria-label="Next Slide">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <button type="button" class="dock-btn" id="btnOverview" title="Slide Overview Grid (G)">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="dock-label">Grid</span>
+    </button>
+
+    <button type="button" class="dock-btn" id="btnFullscreen" title="Toggle Fullscreen (F)">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+      <span class="dock-label">Full</span>
+    </button>
+
+    <button type="button" class="dock-btn" id="btnPrint" title="Print or Save as PDF">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+      <span class="dock-label">PDF</span>
+    </button>
+  </nav>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide Overview">
+    <div class="overview-header">
+      <div>
+        <div class="card-kicker emerald" style="margin-bottom: 2px;">40 Vạn Thành · Pitch Deck</div>
+        <h2 style="font-size: 1.45rem;">All 12 Slides</h2>
+      </div>
+      <button type="button" class="dock-btn" id="btnCloseOverview">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- Concept Image Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Enlarged Concept Visual">
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-footer">
+        <span id="lightboxTitle">Concept Preview</span>
+        <button type="button" class="dock-btn" id="btnCloseLightbox">Close (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const counter = document.getElementById('slideCounter');
+      const progressTrack = document.getElementById('progressTrack');
+      const progressFill = document.getElementById('progressFill');
+      const btnOverview = document.getElementById('btnOverview');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const btnCloseLightbox = document.getElementById('btnCloseLightbox');
+
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function goTo(index) {
+        const clamped = Math.max(0, Math.min(total - 1, index));
+        slides[current].classList.remove('active');
+        current = clamped;
+        slides[current].classList.add('active');
+        slides[current].scrollTop = 0;
+        targetScrollY = 0;
+        lastSlideScrollTop = 0;
+
+        counter.textContent = pad(current + 1) + ' / ' + pad(total);
+        progressFill.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+
+        if (window.location.hash !== '#slide-' + (current + 1)) {
+          history.replaceState(null, '', '#slide-' + (current + 1));
+        }
+        renderOverviewActive();
+      }
+
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'overview-card' + (idx === current ? ' current' : '');
+          card.innerHTML =
+            '<div class="overview-num">Slide ' + pad(idx + 1) + '</div>' +
+            '<div class="overview-title">' + (slide.dataset.title || 'Slide ' + (idx + 1)) + '</div>' +
+            '<div class="overview-sub">' + (slide.dataset.sub || '') + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            closeOverview();
+          });
+          overviewGrid.appendChild(card);
+        });
+      }
+
+      function renderOverviewActive() {
+        const cards = overviewGrid.querySelectorAll('.overview-card');
+        cards.forEach((c, idx) => {
+          c.classList.toggle('current', idx === current);
+        });
+      }
+
+      function openOverview() {
+        overviewModal.classList.add('open');
+        renderOverviewActive();
+      }
+
+      function closeOverview() {
+        overviewModal.classList.remove('open');
+      }
+
+      function openLightbox(src, title) {
+        lightboxImg.src = src;
+        lightboxImg.alt = title || 'Concept Preview';
+        lightboxTitle.textContent = title || 'Concept Preview';
+        lightboxModal.classList.add('open');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove('open');
+        lightboxImg.src = '';
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      document.querySelectorAll('.concept-thumb').forEach((el) => {
+        el.addEventListener('click', () => {
+          const img = el.querySelector('img');
+          if (!img) return;
+          openLightbox(img.currentSrc || img.src, el.getAttribute('data-lightbox-title'));
+        });
+      });
+
+      btnCloseLightbox.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnOverview.addEventListener('click', () => {
+        if (overviewModal.classList.contains('open')) closeOverview();
+        else openOverview();
+      });
+      btnCloseOverview.addEventListener('click', closeOverview);
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) closeOverview();
+      });
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+      btnPrint.addEventListener('click', () => window.print());
+
+      progressTrack.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const targetIndex = Math.min(total - 1, Math.floor(ratio * total));
+        goTo(targetIndex);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (lightboxModal.classList.contains('open')) {
+            closeLightbox();
+            return;
+          }
+          if (overviewModal.classList.contains('open')) {
+            closeOverview();
+            return;
+          }
+          return;
+        }
+        if (lightboxModal.classList.contains('open') || overviewModal.classList.contains('open')) return;
+
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          e.preventDefault();
+          openOverview();
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+      });
+
+      // Touch swipe navigation
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches.length) {
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (lightboxModal.classList.contains('open') || overviewModal.classList.contains('open')) return;
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) goTo(current + 1);
+          else goTo(current - 1);
+        }
+      }, { passive: true });
+
+      // Scroll & Pointer Liquid Motion Physics
+      const rootStyle = document.documentElement.style;
+      let targetScrollY = 0;
+      let currentScrollY = 0;
+      let targetVelocity = 0;
+      let currentVelocity = 0;
+      let targetSheen = 0;
+      let currentSheen = 0;
+      let targetLx = 50;
+      let currentLx = 50;
+      let targetLy = 25;
+      let currentLy = 25;
+      let lastSlideScrollTop = 0;
+
+      slides.forEach((slide) => {
+        slide.addEventListener('scroll', () => {
+          if (!slide.classList.contains('active')) return;
+          const st = slide.scrollTop;
+          const delta = st - lastSlideScrollTop;
+          lastSlideScrollTop = st;
+          targetScrollY = st;
+          targetVelocity = Math.max(-14, Math.min(14, targetVelocity + delta * 0.38));
+          targetSheen = Math.max(-28, Math.min(28, targetSheen + delta * 0.25));
+        }, { passive: true });
+      });
+
+      window.addEventListener('wheel', (e) => {
+        if (lightboxModal.classList.contains('open') || overviewModal.classList.contains('open')) return;
+        const activeSlide = slides[current];
+        const canScroll = activeSlide && activeSlide.scrollHeight > activeSlide.clientHeight + 2;
+        const impulse = Math.max(-12, Math.min(12, e.deltaY * 0.09));
+        if (!canScroll || activeSlide.scrollTop === 0 || activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2) {
+          targetVelocity = Math.max(-14, Math.min(14, targetVelocity + impulse));
+        }
+        targetSheen = Math.max(-32, Math.min(32, targetSheen + impulse * 1.4));
+      }, { passive: true });
+
+      window.addEventListener('pointermove', (e) => {
+        if (window.innerWidth > 0 && window.innerHeight > 0) {
+          targetLx = (e.clientX / window.innerWidth) * 100;
+          targetLy = (e.clientY / window.innerHeight) * 100;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length && window.innerWidth > 0 && window.innerHeight > 0) {
+          targetLx = (e.touches[0].clientX / window.innerWidth) * 100;
+          targetLy = (e.touches[0].clientY / window.innerHeight) * 100;
+        }
+      }, { passive: true });
+
+      function tickLiquid() {
+        currentScrollY += (targetScrollY - currentScrollY) * 0.16;
+        currentVelocity += (targetVelocity - currentVelocity) * 0.18;
+        targetVelocity *= 0.86;
+        currentSheen += (targetSheen - currentSheen) * 0.12;
+        targetSheen *= 0.92;
+        currentLx += (targetLx - currentLx) * 0.09;
+        currentLy += (targetLy - currentLy) * 0.09;
+
+        rootStyle.setProperty('--scroll-y', currentScrollY.toFixed(2));
+        rootStyle.setProperty('--scroll-v', currentVelocity.toFixed(2));
+        rootStyle.setProperty('--sheen-shift', currentSheen.toFixed(2) + 'deg');
+        rootStyle.setProperty('--lx', currentLx.toFixed(1) + '%');
+        rootStyle.setProperty('--ly', currentLy.toFixed(1) + '%');
+
+        requestAnimationFrame(tickLiquid);
+      }
+      requestAnimationFrame(tickLiquid);
+
+      // Initialize from hash if present
+      buildOverview();
+      const match = window.location.hash.match(/^#slide-(\d+)$/);
+      if (match) {
+        const startIdx = parseInt(match[1], 10) - 1;
+        if (!Number.isNaN(startIdx)) goTo(startIdx);
+        else goTo(0);
+      } else {
+        goTo(0);
+      }
+    })();
+  </script>
+</body>
+</html>
